@@ -157,7 +157,14 @@
     lang: 'en',
     ad_widget_title: 'Chat with Kinshu Edtech',
     ad_widget_description: 'Study abroad and work visa questions answered',
-    ad_popup_messages: ['Planning to study or work abroad? Ask me anything.', 'Which country is best for my course?', 'Can I get a work visa for Canada or Germany?', 'What does studying in the USA cost?', 'Book a free assessment with a counsellor']
+    ad_popup_messages: [
+      { message: "Hi 👋 Planning to study or work abroad? Ask me anything.", user_template_message: "Hi, I want to study or work abroad" },
+      { message: "Which country is best for my course?", user_template_message: "Which country is best for my course?" },
+      { message: "Can I get a work visa for Canada or Germany?", user_template_message: "Can I get a work visa for Canada or Germany?" },
+      { message: "Want to know what studying in Canada or the USA costs?", user_template_message: "What does it cost to study in Canada or the USA?" },
+      { message: "Book a free assessment with a counsellor", user_template_message: "I want a free assessment" }
+    ],
+    ad_show_popups_when_collapsed: true
   });
 </script>
 </body>
