@@ -137,6 +137,7 @@
 <style>
   .kc-chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .kc-chips::-webkit-scrollbar{display:none}
+  .kc-chips.kc-busy{display:none}
   .kc-chips button{flex:none;font:600 13px/1.2 inherit;font-family:inherit;color:#e3060a;background:#fff;border:1px solid #f3b4b5;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
   .kc-chips button:hover,.kc-chips button:focus-visible{background:#e3060a;color:#fff;outline:none}
 </style>
@@ -178,11 +179,27 @@
       chips.forEach(function (c) {
         var b = document.createElement('button');
         b.type = 'button'; b.textContent = c[0];
-        b.addEventListener('click', function () { send(ta, c[1]); });
+        b.addEventListener('click', function () {
+          if (busy()) return;
+          lockUntil = Date.now() + 4000; // until the reply starts typing
+          sync();
+          send(ta, c[1]);
+        });
         box.appendChild(b);
       });
       row.parentElement.insertBefore(box, row);
     }
+    // One question at a time: hide the buttons while the assistant is replying.
+    var lockUntil = 0;
+    function busy() {
+      if (document.querySelector('.typing-dots')) { lockUntil = 0; return true; }
+      return Date.now() < lockUntil;
+    }
+    function sync() {
+      var on = busy();
+      document.querySelectorAll('.kc-chips').forEach(function (el) { el.classList.toggle('kc-busy', on); });
+    }
+    setInterval(sync, 400);
     var queued = false;
     new MutationObserver(function () {
       if (queued) return; queued = true;
