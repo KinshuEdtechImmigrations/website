@@ -226,5 +226,58 @@
     ad_show_popups_when_collapsed: true
   });
 </script>
+<style>
+  .kc-chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .kc-chips::-webkit-scrollbar{display:none}
+  .kc-chips button{flex:none;font:600 13px/1.2 inherit;font-family:inherit;color:#e3060a;background:#fff;border:1px solid #f3b4b5;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .kc-chips button:hover,.kc-chips button:focus-visible{background:#e3060a;color:#fff;outline:none}
+</style>
+<script>
+  // Question buttons inside the open chat, above the message box.
+  (function () {
+    var root = document.getElementById('my-chat-widget-container');
+    if (!root || !window.MutationObserver) return;
+    var chips = [
+      ['Study abroad', 'Hi, I want to study abroad'],
+      ['Work visa', 'I want a work visa abroad'],
+      ['Best country for me?', 'Which country is best for my course?'],
+      ['Study costs', 'What does it cost to study in Canada or the USA?'],
+      ['Canada / Germany work visa', 'Can I get a work visa for Canada or Germany?'],
+      ['Free assessment', 'I want a free assessment']
+    ];
+    function send(ta, text) {
+      var set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      set.call(ta, text);
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      var row = ta.parentElement && ta.parentElement.parentElement;
+      var btns = row ? row.querySelectorAll(':scope > button, :scope > * > button') : [];
+      var btn = null;
+      for (var i = 0; i < btns.length; i++) if (!btns[i].contains(ta.parentElement) && btns[i].getAttribute('aria-label') === null) btn = btns[i];
+      setTimeout(function () {
+        if (btn) btn.click();
+        else ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+      }, 30);
+    }
+    function attach() {
+      var ta = root.querySelector('textarea');
+      if (!ta) return;
+      var row = ta.parentElement && ta.parentElement.parentElement;
+      if (!row || !row.parentElement) return;
+      if (row.previousElementSibling && row.previousElementSibling.classList.contains('kc-chips')) return;
+      var box = document.createElement('div');
+      box.className = 'kc-chips';
+      box.setAttribute('aria-label', 'Suggested questions');
+      chips.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = c[0];
+        b.addEventListener('click', function () { send(ta, c[1]); });
+        box.appendChild(b);
+      });
+      row.parentElement.insertBefore(box, row);
+    }
+    new MutationObserver(attach).observe(root, { childList: true, subtree: true });
+    attach();
+  })();
+</script>
 </body>
 </html>
