@@ -235,8 +235,8 @@
 <script>
   // Question buttons inside the open chat, above the message box.
   (function () {
-    var root = document.getElementById('my-chat-widget-container');
-    if (!root || !window.MutationObserver) return;
+    // The widget renders its chat panel elsewhere on the page, so watch the whole body.
+    if (!window.MutationObserver) return;
     var chips = [
       ['Study abroad', 'Hi, I want to study abroad'],
       ['Work visa', 'I want a work visa abroad'],
@@ -259,7 +259,7 @@
       }, 30);
     }
     function attach() {
-      var ta = root.querySelector('textarea');
+      var ta = document.querySelector('textarea[class*="mcb-"]');
       if (!ta) return;
       var row = ta.parentElement && ta.parentElement.parentElement;
       if (!row || !row.parentElement) return;
@@ -275,7 +275,11 @@
       });
       row.parentElement.insertBefore(box, row);
     }
-    new MutationObserver(attach).observe(root, { childList: true, subtree: true });
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; attach(); });
+    }).observe(document.body, { childList: true, subtree: true });
     attach();
   })();
 </script>
