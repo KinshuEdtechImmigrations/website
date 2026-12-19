@@ -128,6 +128,16 @@
     xhr.send(new FormData(form));
   }
 
+  /* carry utm_source / utm_campaign from the URL (kept for the visit) into forms */
+  (function () {
+    var q = new URLSearchParams(window.location.search), keys = ['utm_source', 'utm_campaign'];
+    keys.forEach(function (k) {
+      var v = q.get(k);
+      try { if (v) sessionStorage.setItem(k, v.slice(0, 60)); v = sessionStorage.getItem(k); } catch (e) {}
+      if (v) $$('input[name="' + k + '"]').forEach(function (i) { i.value = v; });
+    });
+  })();
+
   /* assessment wizard */
   $$('.wizard form').forEach(function (form) {
     var steps = $$('.wz-step', form), cur = 0;
