@@ -135,6 +135,36 @@
 <script src="js/site.js"></script>
 <!-- MyChatBot: Kinshuedtech Assistant -->
 <link rel="stylesheet" href="https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css">
+<script>
+  // Suggested questions for the chat. The widget's saved settings would override them,
+  // so they are merged into its settings response before the widget reads it.
+  window.KINSHU_CHAT_POPUPS = [
+    { message: "Hi 👋 Planning to study or work abroad? Ask me anything.", user_template_message: "Hi, I want to study or work abroad" },
+    { message: "Which country is best for my course?", user_template_message: "Which country is best for my course?" },
+    { message: "Can I get a work visa for Canada or Germany?", user_template_message: "Can I get a work visa for Canada or Germany?" },
+    { message: "What does it cost to study in Canada or the USA?", user_template_message: "What does it cost to study in Canada or the USA?" },
+    { message: "Book a free assessment with a counsellor", user_template_message: "I want a free assessment" }
+  ];
+  (function () {
+    var f = window.fetch;
+    if (!f) return;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var p = f.apply(this, arguments);
+      if (url.indexOf('/sw-widget/metadata/') === -1) return p;
+      return p.then(function (res) {
+        if (!res.ok) return res;
+        return res.clone().json().then(function (data) {
+          var m = (data && typeof data.metadata === 'object' && data.metadata) || {};
+          m.ad_popup_messages = window.KINSHU_CHAT_POPUPS;
+          m.ad_show_popups_when_collapsed = true;
+          data = data || {}; data.metadata = m;
+          return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: { 'Content-Type': 'application/json' } });
+        }).catch(function () { return res; });
+      });
+    };
+  })();
+</script>
 <script src="https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js"></script>
 <div id="my-chat-widget-container"></div>
 <script>
@@ -147,13 +177,7 @@
     lang: 'en',
     ad_widget_title: 'Chat with Kinshu Edtech',
     ad_widget_description: 'Study abroad and work visa questions answered',
-    ad_popup_messages: [
-      { message: "Hi 👋 Planning to study or work abroad? Ask me anything.", user_template_message: "Hi, I want to study or work abroad" },
-      { message: "Which country is best for my course?", user_template_message: "Which country is best for my course?" },
-      { message: "Can I get a work visa for Canada or Germany?", user_template_message: "Can I get a work visa for Canada or Germany?" },
-      { message: "Want to know what studying in Canada or the USA costs?", user_template_message: "What does it cost to study in Canada or the USA?" },
-      { message: "Book a free assessment with a counsellor", user_template_message: "I want a free assessment" }
-    ],
+    ad_popup_messages: window.KINSHU_CHAT_POPUPS,
     ad_show_popups_when_collapsed: true
   });
 </script>
