@@ -30,6 +30,29 @@
 </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the first assessment really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. We review your education, experience, budget and goals and suggest the countries, courses or work routes that fit, at no cost and with no obligation."}},{"@type":"Question","name":"Which countries do you help with?","acceptedAnswer":{"@type":"Answer","text":"For study: Canada, the USA, the UK, Australia, New Zealand and Europe (Germany, France, Ireland and more). For work visas: Canada, the USA, the UK, Australia, New Zealand and several European countries."}},{"@type":"Question","name":"Do I need IELTS to study abroad?","acceptedAnswer":{"@type":"Answer","text":"Most universities ask for an English test such as IELTS, TOEFL, PTE or Duolingo. Some accept other proof of English. We will tell you which tests and scores your shortlisted universities accept."}},{"@type":"Question","name":"Can you help me find a job abroad?","acceptedAnswer":{"@type":"Answer","text":"We guide you on the work visa routes you are eligible for, the documents you need and the application itself. Many routes need a job offer first; we will explain which ones do not."}},{"@type":"Question","name":"How long does the process take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the country, the intake and the visa type. Plan to start 6 to 12 months before a study intake. We give you a timeline for your case at the assessment."}},{"@type":"Question","name":"Where is your office?","acceptedAnswer":{"@type":"Answer","text":"Office No. 9132, 9th Floor, Gaur City Mall, Gaur City 1, Sector 4, Greater Noida. Call or WhatsApp before visiting so a counsellor is free for you."}}]}</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <div class="book"><div class="book__page"></div><div class="book__page"></div><div class="book__page"></div></div>
+    <img class="intro-logo" src="images/v2/logo-white.webp" alt="" width="150" height="45">
+    <div class="intro-tag">Study abroad &middot; Work visas</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var el = document.getElementById('intro'), seen = false;
+    try { seen = sessionStorage.getItem('kIntro') === '1'; sessionStorage.setItem('kIntro', '1'); } catch (e) {}
+    var start = Date.now(), min = seen ? 250 : 1600, done = false;
+    if (seen) el.classList.add('fast');
+    function hide() {
+      if (done) return; done = true;
+      setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 600); }, Math.max(0, min - (Date.now() - start)));
+    }
+    el.addEventListener('click', function () { min = 0; hide(); });
+    window.addEventListener('load', hide);
+    setTimeout(hide, 3500); // never block the page for long
+  })();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap">

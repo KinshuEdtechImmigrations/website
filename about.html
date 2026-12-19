@@ -24,6 +24,29 @@
 
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <div class="book"><div class="book__page"></div><div class="book__page"></div><div class="book__page"></div></div>
+    <img class="intro-logo" src="images/v2/logo-white.webp" alt="" width="150" height="45">
+    <div class="intro-tag">Study abroad &middot; Work visas</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var el = document.getElementById('intro'), seen = false;
+    try { seen = sessionStorage.getItem('kIntro') === '1'; sessionStorage.setItem('kIntro', '1'); } catch (e) {}
+    var start = Date.now(), min = seen ? 250 : 1600, done = false;
+    if (seen) el.classList.add('fast');
+    function hide() {
+      if (done) return; done = true;
+      setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 600); }, Math.max(0, min - (Date.now() - start)));
+    }
+    el.addEventListener('click', function () { min = 0; hide(); });
+    window.addEventListener('load', hide);
+    setTimeout(hide, 3500); // never block the page for long
+  })();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap">

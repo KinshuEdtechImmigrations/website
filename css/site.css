@@ -392,3 +392,23 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
   .path::before { background: linear-gradient(180deg, rgba(33,33,33,.35) 0%, rgba(33,33,33,.94) 45%); }
   .dest { aspect-ratio: 16 / 11; }
 }
+
+/* ---------- Intro (book preloader, from the old site, refreshed) ---------- */
+.intro{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ff4a2e 0%,var(--red) 45%,#c41a04 100%);color:#fff;cursor:pointer;transition:opacity .5s ease,visibility .5s ease}
+.intro.out{opacity:0;visibility:hidden}
+.intro.out .intro-in{transform:scale(.96) translateY(-8px)}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform .5s ease}
+.intro .book{position:relative;width:100px;height:60px;border:5px solid #fff;border-radius:2px;margin-bottom:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}
+.intro .book__page{position:absolute;left:50%;top:-5px;width:50px;height:60px;border:5px solid #fff;border-left:0;background:var(--red-dark);transform-origin:0 50%;animation:kflip 1.2s infinite linear;animation-fill-mode:forwards}
+.intro .book__page:nth-child(1){z-index:-1;animation-delay:.2s}
+.intro .book__page:nth-child(2){z-index:-2;animation-delay:.6s}
+.intro .book__page:nth-child(3){z-index:-3;animation-delay:1s}
+@keyframes kflip{0%{transform:perspective(600px) rotateY(0)}20%,29.9%{background:var(--red)}30%{transform:perspective(200px) rotateY(-90deg);background:var(--red-dark)}54.999%{opacity:1}55%{opacity:0}60%,100%{transform:perspective(200px) rotateY(-180deg);background:var(--red-dark)}}
+.intro-logo{width:150px;height:auto;opacity:0;animation:kfade .6s .25s ease forwards}
+.intro-tag{font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:0;animation:kfade .6s .45s ease forwards}
+.intro-bar{width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.intro-bar span{display:block;height:100%;width:0;background:#fff;animation:kbar 1.5s ease forwards}
+.intro.fast .intro-bar span{animation-duration:.25s}
+@keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kbar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.intro .book__page{animation:none}.intro-logo,.intro-tag{animation:none;opacity:1}}
