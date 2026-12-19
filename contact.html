@@ -150,8 +150,8 @@
         if (!res.ok) return res;
         return res.clone().json().then(function (data) {
           var m = (data && typeof data.metadata === 'object' && data.metadata) || {};
-          m.ad_popup_messages = window.KINSHU_CHAT_POPUPS;
-          m.ad_show_popups_when_collapsed = true;
+          m.ad_popup_messages = []; // no pop-up messages beside the chat bubble
+          m.ad_show_popups_when_collapsed = false;
           data = data || {}; data.metadata = m;
           return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: { 'Content-Type': 'application/json' } });
         }).catch(function () { return res; });
@@ -171,8 +171,8 @@
     lang: 'en',
     ad_widget_title: 'Chat with Kinshu Edtech',
     ad_widget_description: 'Study abroad and work visa questions answered',
-    ad_popup_messages: window.KINSHU_CHAT_POPUPS,
-    ad_show_popups_when_collapsed: true
+    ad_popup_messages: [],
+    ad_show_popups_when_collapsed: false
   });
 </script>
 <style>
