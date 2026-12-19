@@ -156,12 +156,28 @@
     function valid(step) {
       var radios = $$('input[type=radio]', step);
       if (radios.length && !radios.some(function (r) { return r.checked; })) { msg.textContent = 'Please choose one option.'; return false; }
-      var bad = $$('input, select, textarea', step).filter(function (f) { return f.type !== 'radio' && !f.checkValidity(); })[0];
+      var bad = $$('input, select, textarea', step).filter(function (f) { return f.type !== 'radio' && f.type !== 'file' && !f.checkValidity(); })[0];
       if (bad) { msg.textContent = bad.validationMessage || 'Please check this field.'; bad.focus(); return false; }
+      var cv = $('input[type=file]', step);
+      if (cv && !cv.disabled && cv.files && cv.files[0]) {
+        var file = cv.files[0];
+        if (!/\.(pdf|docx?)$/i.test(file.name)) { msg.textContent = 'Please upload your resume as a PDF or Word file.'; cv.focus(); return false; }
+        if (file.size > 4 * 1024 * 1024) { msg.textContent = 'Your resume is larger than 4 MB. Please upload a smaller file.'; cv.focus(); return false; }
+      }
       return true;
     }
     next.addEventListener('click', function () { if (valid(steps[cur])) { show(cur + 1); var f = $('input, select', steps[cur]); if (f && window.innerWidth > 700) f.focus({ preventScroll: true }); } });
     back.addEventListener('click', function () { show(cur - 1); });
+    /* resume upload only for Work Visa */
+    var cvBox = $('.wz-resume', form), cvIn = cvBox && $('input', cvBox);
+    function syncCv() {
+      if (!cvBox) return;
+      var pick = $('input[name=interest]:checked', form), work = !!pick && pick.value === 'Work Visa';
+      cvBox.hidden = !work; cvIn.disabled = !work;
+      if (!work) cvIn.value = '';
+    }
+    $$('input[name=interest]', form).forEach(function (r) { r.addEventListener('change', syncCv); });
+    syncCv();
     /* picking an option moves on automatically */
     $$('input[type=radio]', form).forEach(function (r) {
       r.addEventListener('change', function () { if (cur < steps.length - 1) setTimeout(function () { show(cur + 1); }, 260); });

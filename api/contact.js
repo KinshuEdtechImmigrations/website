@@ -4,7 +4,17 @@
 // Enquiries are created as leads in the Kinshu CRM (Supabase RPC submit_website_lead).
 // The publishable key is public by design; the database only lets it call that RPC.
 
-const CRM_RPC_URL = 'https://xrrntzztteecprqaudlu.supabase.co/rest/v1/rpc/submit_website_lead';
+const CRM_URL = 'https://xrrntzztteecprqaudlu.supabase.co';
+const CRM_RPC_URL = `${CRM_URL}/rest/v1/rpc/submit_website_lead_v2`;
+// Work visa resumes go to the private bucket website-resumes. The public key can only add files
+// under incoming/ (no read, overwrite or delete); staff open them from the lead in the CRM.
+const RESUME_UPLOAD_URL = `${CRM_URL}/storage/v1/object/website-resumes/incoming/`;
+const RESUME_MAX = 4 * 1024 * 1024; // Vercel caps the request body at 4.5 MB
+const RESUME_TYPES = {
+  pdf: 'application/pdf',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+};
 const CRM_KEY = process.env.CRM_PUBLISHABLE_KEY || 'sb_publishable_9-11BAGAUJEsC-snMXFs3w_S74HWti6';
 const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859-572-3480.';
 
@@ -63,6 +73,33 @@ export async function POST(request) {
     return respond(request, false, 'Please enter a valid phone number.', 422);
   }
 
+  // Optional resume, only for Work Visa enquiries.
+  let resumePath = null, resumeName = null;
+  const file = form.get('resume');
+  if (file && typeof file === 'object' && file.size > 0 && data.interest === 'Work Visa') {
+    const ext = (String(file.name || '').match(/\.([a-z]+)$/i) || [])[1]?.toLowerCase();
+    if (!RESUME_TYPES[ext]) return respond(request, false, 'Please upload your resume as a PDF or Word file.', 422);
+    if (file.size > RESUME_MAX) return respond(request, false, 'Your resume is larger than 4 MB. Please upload a smaller file.', 422);
+    const path = `${crypto.randomUUID()}.${ext}`;
+    try {
+      const up = await fetch(RESUME_UPLOAD_URL + path, {
+        method: 'POST',
+        headers: { apikey: CRM_KEY, 'Content-Type': RESUME_TYPES[ext], 'x-upsert': 'false' },
+        body: await file.arrayBuffer(),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (up.ok) {
+        resumePath = `incoming/${path}`;
+        resumeName = oneLine(String(file.name)).slice(0, 150);
+      } else {
+        // Keep the lead even if the file fails; the counsellor can ask for the resume.
+        console.error('Resume upload failed', up.status, (await up.text()).slice(0, 300));
+      }
+    } catch (e) {
+      console.error('Resume upload error', e);
+    }
+  }
+
   try {
     const res = await fetch(CRM_RPC_URL, {
       method: 'POST',
@@ -72,12 +109,17 @@ export async function POST(request) {
         p_interest: data.interest, p_country: data.country, p_qualification: data.qualification,
         p_message: data.message, p_page: data.page,
         p_utm_source: data.utm_source, p_utm_campaign: data.utm_campaign,
+        p_resume_path: resumePath, p_resume_name: resumeName,
       }),
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) {
       console.error('CRM lead push failed', res.status, (await res.text()).slice(0, 300));
       return respond(request, false, FAIL, 502);
+    }
+    if (resumePath) {
+      const out = await res.json().catch(() => null);
+      if (out && out.resume === false) console.error('Resume not linked to lead:', out.resume_error, resumePath);
     }
   } catch (e) {
     console.error('CRM lead push error', e);

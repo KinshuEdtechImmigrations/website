@@ -412,3 +412,9 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 @keyframes kfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes kbar{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.intro .book__page{animation:none}.intro-logo,.intro-tag{animation:none;opacity:1}}
+
+/* resume upload (work visa only) */
+.wz-resume input[type=file]{width:100%;padding:12px;border:1.5px dashed var(--line);border-radius:12px;background:var(--mist);font:inherit;font-size:.95rem;color:var(--text);cursor:pointer}
+.wz-resume input[type=file]:hover,.wz-resume input[type=file]:focus{border-color:var(--red);outline:none}
+.wz-resume input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.wz-hint{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
