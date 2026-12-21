@@ -439,3 +439,20 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .lp-box select { width: 100%; }
 .lp-submit { width: 100%; justify-content: center; margin-top: 6px; }
 @media (max-width: 900px) { .lp-hero .lead, .lp-call { display: none; } .lp-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); } }
+
+/* ---------- eligibility checker ---------- */
+.ec-wrap { max-width: 860px; }
+.ec-q { border: 0; padding: 0; margin: 0 0 22px; }
+.ec-q legend { font-weight: 800; color: var(--ink); margin-bottom: 12px; font-size: 1.05rem; }
+.ec-q .opt label { min-height: 52px; padding: 12px 14px; font-size: .95rem; }
+.ec-cards { display: grid; gap: 14px; margin: 8px 0 18px; }
+.ec-card { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.ec-card h3 { margin: 0; font-size: 1.15rem; }
+.ec-card p { margin: 0; grid-column: 2; color: var(--muted); font-size: .95rem; }
+.ec-card a { grid-column: 2; font-weight: 700; font-size: .92rem; }
+.ec-badge { grid-row: span 3; font-size: .78rem; font-weight: 800; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.ec-badge.good { background: #e7f9ef; color: #15803d; }
+.ec-badge.ok { background: #fff4e5; color: #b45309; }
+.ec-badge.hard { background: #f3f3f3; color: #6b6b6b; }
+.btn-ghost-dark { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+@media (max-width: 520px) { .ec-card { grid-template-columns: 1fr; } .ec-badge { grid-row: auto; justify-self: start; } .ec-card p, .ec-card a { grid-column: 1; } }

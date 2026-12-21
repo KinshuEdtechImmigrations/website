@@ -140,6 +140,81 @@
     });
   })();
 
+  /* eligibility checker: indicative, rule-of-thumb result shown in the browser; the lead form sends answers + result to the CRM */
+  (function () {
+    var quiz = $('#ec'); if (!quiz) return;
+    var box = $('#ec-result'), msg = $('.ec-msg', quiz), lead = $('.ec-lead');
+    var val = function (n) { var r = $('input[name="' + n + '"]:checked', quiz); return r ? r.value : ''; };
+    var label = function (n) { var r = $('input[name="' + n + '"]:checked', quiz); return r ? $('label[for="' + r.id + '"]', quiz).textContent : ''; };
+    function syncGoal() {
+      var g = val('goal');
+      $$('[data-for]', quiz).forEach(function (f) { f.hidden = !!g && f.getAttribute('data-for') !== g; if (!g) f.hidden = f.getAttribute('data-for') !== 'study'; });
+    }
+    $$('input[name=goal]', quiz).forEach(function (r) { r.addEventListener('change', syncGoal); });
+    var M = { lt55: 0, '55': 1, '65': 2, '75': 3 }, E = { none: 0, lt6: 1, '6': 2, '7': 3 };
+    var STUDY = [
+      { c: 'Germany', page: 'germany.html', min: 15, marks: 2, eng: 2, why: 'Little or no tuition at public universities. Needs good marks and a blocked account of EUR 11,904 a year.' },
+      { c: 'Canada', page: 'canada.html', min: 25, marks: 1, eng: 2, why: 'Colleges accept a wide range of marks. Show first-year fees plus CAD 23,448 for living costs.' },
+      { c: 'UK', page: 'uk.html', min: 25, marks: 1, eng: 2, why: 'One-year Master\'s keeps the total cost down. Many universities accept 55% and above.' },
+      { c: 'Australia', page: 'australia.html', min: 40, marks: 1, eng: 2, why: 'Strong post-study work options, but one of the higher budgets: AUD 29,710 living funds plus fees.' },
+      { c: 'USA', page: 'usa.html', min: 40, marks: 2, eng: 2, why: 'Huge choice of universities and STEM careers. Usually the highest total cost.' }
+    ];
+    var WORK = [
+      { c: 'Germany', page: 'work-visa.html#tab-eu', need: function (q, x) { return (q !== '12' ? 1 : 0) + (x >= 1 ? 1 : 0); }, why: 'Opportunity Card (job seeker), skilled worker visa or EU Blue Card. Degree or vocational training plus experience; German helps.' },
+      { c: 'Canada', page: 'work-visa.html#tab-ca', need: function (q, x, e) { return (q === 'ug' || q === 'pg' ? 1 : 0) + (x >= 1 && e >= 3 ? 1 : 0); }, why: 'Express Entry rewards a degree, skilled experience and high English scores. Many work permits need a job offer.' },
+      { c: 'UK', page: 'work-visa.html#tab-uk', offer: true, need: function (q, x) { return (x >= 1 ? 1 : 0) + (q !== '12' ? 1 : 0); }, why: 'Skilled Worker visa needs a job offer from a licensed sponsor. Health and care roles are in demand.' },
+      { c: 'Australia', page: 'work-visa.html#tab-au', need: function (q, x, e) { return (x >= 3 ? 1 : 0) + (e >= 2 ? 1 : 0); }, why: 'Skilled visas need a positive skills assessment and points; employer-sponsored visas need a job offer.' }
+    ];
+    var EXP = { '0': 0, '1': 1, '3': 3, '5': 5 };
+    var lastSummary = '', lastTop = '';
+    quiz.addEventListener('submit', function (e) {
+      e.preventDefault(); msg.textContent = '';
+      var goal = val('goal');
+      var need = ['goal', 'qual', 'marks', 'eng', goal === 'work' ? 'exp' : 'budget'];
+      for (var i = 0; i < need.length; i++) if (!val(need[i])) { msg.textContent = 'Please answer every question.'; return; }
+      var m = M[val('marks')], en = E[val('eng')], out = [];
+      if (goal === 'study') {
+        var bud = +val('budget');
+        STUDY.forEach(function (s) {
+          var score = 0, notes = [];
+          if (bud >= s.min) score += 2; else if (bud >= s.min - 10) { score += 1; notes.push('budget is tight'); } else notes.push('budget is below the usual cost');
+          if (m >= s.marks) score += 1; else notes.push('higher marks usually needed');
+          if (en >= s.eng) score += 1; else if (en === 0) notes.push('English test still to take'); else notes.push('a higher English score helps');
+          out.push({ c: s.c, page: s.page, score: score, why: s.why, notes: notes });
+        });
+      } else {
+        var x = EXP[val('exp')];
+        WORK.forEach(function (w) {
+          var score = w.need(val('qual'), x, en) * 2, notes = [];
+          if (en < 2 || w.offer) score = Math.min(score, 3); // no English score yet, or a job offer is required: never more than "Possible"
+          if (en < 2) notes.push('a higher English score helps');
+          if (x < 1) notes.push('more work experience helps');
+          out.push({ c: w.c, page: w.page, score: score, why: w.why, notes: notes });
+        });
+      }
+      out.sort(function (a, b) { return b.score - a.score; });
+      var level = function (s) { return s >= 4 ? ['good', 'Strong fit'] : s >= 2 ? ['ok', 'Possible'] : ['hard', 'Hard right now']; };
+      $('.ec-cards', box).innerHTML = out.map(function (o) {
+        var l = level(o.score), extra = o.notes.length ? ' Watch out: ' + o.notes.join(', ') + '.' : '';
+        return '<div class="ec-card"><span class="ec-badge ' + l[0] + '">' + l[1] + '</span><h3>' + o.c + '</h3><p>' + o.why + extra + '</p><a href="' + o.page + '">Learn more about ' + o.c + ' →</a></div>';
+      }).join('');
+      var best = out.filter(function (o) { return o.score >= 4; }).map(function (o) { return o.c; });
+      $('.ec-sub', box).textContent = best.length ? 'Your profile looks like a strong fit for ' + best.join(', ') + '.' : 'Some options are possible. A counsellor can show you how to improve your chances.';
+      lastTop = out[0].c;
+      lastSummary = 'Eligibility checker (' + (goal === 'study' ? 'study' : 'work') + '): ' +
+        [label('qual'), 'marks ' + label('marks'), 'English ' + label('eng'), goal === 'study' ? 'budget ' + label('budget') : 'experience ' + label('exp')].join('; ') +
+        '. Result: ' + out.map(function (o) { return o.c + ' ' + level(o.score)[1]; }).join(', ') + '.';
+      $('input[name=interest]', lead).value = goal === 'study' ? 'Study Abroad' : 'Work Visa';
+      $('input[name=country]', lead).value = lastTop;
+      $('input[name=qualification]', lead).value = label('qual');
+      $('input[name=message]', lead).value = lastSummary;
+      quiz.hidden = true; box.hidden = false; box.focus();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('.ec-again', box).addEventListener('click', function () { box.hidden = true; quiz.hidden = false; quiz.scrollIntoView({ behavior: 'smooth' }); });
+    syncGoal();
+  })();
+
   /* landing page short form */
   $$('form.lp-form').forEach(function (form) {
     var msg = $('.wz-msg', form);
@@ -161,7 +236,7 @@
   });
 
   /* assessment wizard */
-  $$('.wizard form').forEach(function (form) {
+  $$('.wizard form').filter(function (f) { return $('.wz-step', f); }).forEach(function (form) {
     var steps = $$('.wz-step', form), cur = 0;
     var fill = $('.wz-bar i', form.parentNode), back = $('.wz-back', form), next = $('.wz-next', form), submit = $('.wz-submit', form), msg = $('.wz-msg', form);
     var countEl = $('.wz-count', form.parentNode);
