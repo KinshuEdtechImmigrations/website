@@ -140,6 +140,26 @@
     });
   })();
 
+  /* landing page short form */
+  $$('form.lp-form').forEach(function (form) {
+    var msg = $('.wz-msg', form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = '';
+      var bad = $$('input[required], select[required]', form).filter(function (i) { return !i.checkValidity(); })[0];
+      if (bad) { msg.textContent = 'Please fill in: ' + ($('label[for="' + bad.id + '"]', form) || {}).textContent; bad.focus(); return; }
+      var cv = $('input[type=file]', form), f = cv && cv.files && cv.files[0];
+      if (f) {
+        if (!/\.(pdf|docx?)$/i.test(f.name)) { msg.textContent = 'Please upload your resume as a PDF or Word file.'; return; }
+        if (f.size > 4 * 1024 * 1024) { msg.textContent = 'Your resume is larger than 4 MB. Please upload a smaller file.'; return; }
+      }
+      send(form, function (r) {
+        if (r.ok) window.location.href = 'thank-you.html';
+        else msg.textContent = r.message || FAIL;
+      });
+    });
+  });
+
   /* assessment wizard */
   $$('.wizard form').forEach(function (form) {
     var steps = $$('.wz-step', form), cur = 0;

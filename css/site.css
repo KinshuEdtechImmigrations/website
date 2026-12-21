@@ -426,3 +426,16 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 
 /* phone menu: centred CTA, hide floating buttons while the menu is open */
 @media (max-width: 1020px) { .nav a.nav-cta { justify-content: center; } .nav-open .kq-float, .nav-open .to-top { display: none; } }
+
+/* ---------- ad landing pages ---------- */
+.lp-hero .wrap.lp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(40px, 7vw, 90px) 0; }
+@media (max-width: 900px) { .lp-hero .wrap.lp-grid { grid-template-columns: 1fr; } }
+.lp-kicker { color: var(--red); }
+.lp-hero h1 { color: #fff; }
+.lp-ticks li { color: #e6e6e6; }
+.lp-ticks b { color: #fff; }
+.lp-call { color: #cfcfcf; font-size: .95rem; }
+.lp-call a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lp-box select { width: 100%; }
+.lp-submit { width: 100%; justify-content: center; margin-top: 6px; }
+@media (max-width: 900px) { .lp-hero .lead, .lp-call { display: none; } .lp-hero h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); } }
