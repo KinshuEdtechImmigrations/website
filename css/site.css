@@ -482,3 +482,6 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .timeline li::before { content: ""; position: absolute; left: -30px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px #fff; }
 .timeline b { display: block; color: var(--ink); }
 .timeline span { color: var(--muted); }
+
+.faq-group { font-size: 1.3rem; margin: 34px 0 14px; }
+.faq-group:first-child { margin-top: 0; }
