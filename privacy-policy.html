@@ -184,12 +184,11 @@
     // The widget renders its chat panel elsewhere on the page, so watch the whole body.
     if (!window.MutationObserver) return;
     var chips = [
-      ['Study abroad', 'Hi, I want to study abroad'],
-      ['Work visa', 'I want a work visa abroad'],
-      ['Best country for me?', 'Which country is best for my course?'],
-      ['Study costs', 'What does it cost to study in Canada or the USA?'],
-      ['Canada / Germany work visa', 'Can I get a work visa for Canada or Germany?'],
-      ['Free assessment', 'I want a free assessment']
+      ['Study abroad', 'Mujhe study abroad karna hai'],
+      ['Best country?', 'Mere liye best country kaunsi hai?'],
+      ['Germany work visa', 'Germany work visa / Opportunity Card kya hai?'],
+      ['Study costs', 'Canada / UK mein padhai ka total kharcha?'],
+      ['Free assessment', 'Free assessment book karni hai']
     ];
     function send(ta, text) {
       var set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
