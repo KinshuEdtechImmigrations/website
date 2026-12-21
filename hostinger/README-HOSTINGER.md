@@ -12,11 +12,13 @@ Business Web Hosting plan runs it (static pages + one PHP file).
 
 ## Steps (hPanel > Websites > kinshuedtech.com > File Manager)
 1. Back up the old site: select everything in public_html > Compress > download the zip.
-2. Delete the old files from public_html (keep .htaccess if Hostinger made one).
+2. Delete the old files from public_html. The zip brings its own .htaccess (HTTPS + non-www redirect,
+   404 page, caching); if the old .htaccess had custom rules, merge them into the new one.
 3. Upload kinshu-website-hostinger.zip into public_html and Extract it there.
 4. Create kinshu-config.php ONE LEVEL ABOVE public_html from kinshu-config.sample.php
    and paste a Resend sending key (resend.com > API Keys). Never put it inside public_html.
-5. Test: open kinshuedtech.com, submit the assessment (once as Work Visa with a PDF),
+5. Test: open http://www.kinshuedtech.com (should land on https://kinshuedtech.com) and a wrong URL
+   (should show the 404 page). Then open kinshuedtech.com, submit the assessment (once as Work Visa with a PDF),
    subscribe to the newsletter, then check the CRM and both inboxes.
 
 Backups: every enquiry and signup is also written to kinshu-leads/*.csv, next to kinshu-config.php.
