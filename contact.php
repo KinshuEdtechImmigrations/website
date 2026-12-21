@@ -141,9 +141,50 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Honeypot: real visitors never fill this hidden field.
 if (field('website') !== '') respond(true, 'Thank you!');
 
-$type  = field('form_type', 20) === 'newsletter' ? 'newsletter' : 'enquiry';
+$raw_type = field('form_type', 20);
+$type  = in_array($raw_type, ['newsletter', 'career'], true) ? $raw_type : 'enquiry';
 $email = one_line(field('email', 150));
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Please enter a valid email address.', 422);
+
+/* ---------------- Job application (careers.html): emailed with the CV attached, not a CRM lead ---------------- */
+if ($type === 'career') {
+    $a = [
+        'name' => one_line(field('name', 100)), 'phone' => one_line(field('phone', 20)),
+        'role' => one_line(field('role', 60)), 'experience' => one_line(field('experience', 40)),
+        'message' => field('message', 2000),
+    ];
+    if ($a['name'] === '' || $a['role'] === '') respond(false, 'Please fill in your name and the role you are applying for.', 422);
+    if (!preg_match('/^[0-9+\-\s()]{8,20}$/', $a['phone'])) respond(false, 'Please enter a valid phone number.', 422);
+    $f = isset($_FILES['resume']) ? $_FILES['resume'] : null;
+    if (!$f || is_array($f['name']) || $f['error'] === UPLOAD_ERR_NO_FILE) respond(false, 'Please attach your CV.', 422);
+    if ($f['error'] === UPLOAD_ERR_INI_SIZE || $f['error'] === UPLOAD_ERR_FORM_SIZE || $f['size'] > $RESUME_MAX) respond(false, 'Your CV is larger than 4 MB. Please upload a smaller file.', 422);
+    $ext = strtolower(pathinfo((string) $f['name'], PATHINFO_EXTENSION));
+    if (!isset($RESUME_TYPES[$ext])) respond(false, 'Please upload your CV as a PDF or Word file.', 422);
+    if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) respond(false, $FAIL, 400);
+    if ($RESEND_KEY === '') { error_log('Kinshu career application not sent: no Resend key'); respond(false, $FAIL, 502); }
+    $careers_to = array_values(array_filter(array_map('trim', explode(',', cfg('CAREERS_TO', implode(',', $ALERT_TO))))));
+    $rows = array_filter(['Name' => $a['name'], 'Phone' => $a['phone'], 'Email' => $email, 'Role' => $a['role'],
+        'Experience' => $a['experience'], 'Message' => $a['message']], function ($v) { return $v !== ''; });
+    $table = ''; $text = '';
+    foreach ($rows as $k => $v) {
+        $table .= '<tr><td style="border-bottom:1px solid #eeeeee;color:#777777;width:130px;vertical-align:top">' . esc($k) . '</td><td style="border-bottom:1px solid #eeeeee">' . nl2br(esc($v), false) . '</td></tr>';
+        $text .= "$k: $v\n";
+    }
+    $fname = 'CV - ' . (substr(preg_replace('/[^\w .-]/', '', $a['name']), 0, 60) ?: 'applicant') . '.' . $ext;
+    list($status, $resp) = http_post('https://api.resend.com/emails',
+        ['Authorization: Bearer ' . $RESEND_KEY, 'Content-Type: application/json'],
+        json_encode(['from' => $MAIL_FROM, 'to' => $careers_to, 'reply_to' => $email,
+            'subject' => 'Job application: ' . $a['name'] . ' - ' . $a['role'],
+            'html' => mail_layout('New job application', '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px">' . $table . '</table><p style="margin-top:16px">The CV is attached. Reply to this email to contact the applicant.</p>'),
+            'text' => $text . "\nThe CV is attached.",
+            'attachments' => [['filename' => $fname, 'content' => base64_encode(file_get_contents($f['tmp_name']))]]]), 15);
+    if ($status < 200 || $status >= 300) { error_log("Kinshu career email failed ($status): " . substr($resp, 0, 300)); respond(false, $FAIL, 502); }
+    $first = explode(' ', $a['name'])[0];
+    send_mail([$email], 'We have received your application - Kinshu Edtech',
+        mail_layout("Thank you, $first!", '<p>We have received your application for <b>' . esc($a['role']) . '</b>. If your profile matches an opening, our team will call you on <b>' . esc($a['phone']) . '</b>.</p>'),
+        "Thank you! We have received your application for {$a['role']}. If your profile matches an opening, our team will call you on {$a['phone']}.");
+    respond(true, 'Thank you! We have received your application.');
+}
 
 $page         = one_line(field('page', 50));
 $utm_source   = one_line(field('utm_source', 60));

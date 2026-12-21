@@ -25,6 +25,8 @@ const RESEND_KEY = process.env.RESEND_API_KEY || '';
 const MAIL_FROM = process.env.MAIL_FROM || 'Kinshu Edtech <no-reply@kinshuedtech.com>';
 const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || 'info@kinshuedtech.com';
 const ALERT_TO = (process.env.ALERT_TO || 'kinshuedtech@gmail.com').split(',').map((v) => v.trim()).filter(Boolean);
+// Job applications from careers.html; defaults to the same inbox as enquiry alerts.
+const CAREERS_TO = process.env.CAREERS_TO ? process.env.CAREERS_TO.split(',').map((v) => v.trim()).filter(Boolean) : ALERT_TO;
 
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -83,10 +85,54 @@ export async function POST(request) {
   // Honeypot: real visitors never fill this hidden field.
   if (field(form, 'website') !== '') return respond(request, true, 'Thank you!');
 
-  const type = field(form, 'form_type', 20) === 'newsletter' ? 'newsletter' : 'enquiry';
+  const rawType = field(form, 'form_type', 20);
+  const type = rawType === 'newsletter' || rawType === 'career' ? rawType : 'enquiry';
   const email = oneLine(field(form, 'email', 150));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return respond(request, false, 'Please enter a valid email address.', 422);
+  }
+
+  if (type === 'career') {
+    // Job applications are emailed to the team with the CV attached. They are not CRM leads.
+    const app = {
+      name: oneLine(field(form, 'name', 100)), phone: oneLine(field(form, 'phone', 20)),
+      role: oneLine(field(form, 'role', 60)), experience: oneLine(field(form, 'experience', 40)),
+      message: field(form, 'message', 2000),
+    };
+    if (!app.name || !app.role) return respond(request, false, 'Please fill in your name and the role you are applying for.', 422);
+    if (!/^[0-9+\-\s()]{8,20}$/.test(app.phone)) return respond(request, false, 'Please enter a valid phone number.', 422);
+    const cv = form.get('resume');
+    if (!cv || typeof cv !== 'object' || !cv.size) return respond(request, false, 'Please attach your CV.', 422);
+    const ext = (String(cv.name || '').match(/\.([a-z]+)$/i) || [])[1]?.toLowerCase();
+    if (!RESUME_TYPES[ext]) return respond(request, false, 'Please upload your CV as a PDF or Word file.', 422);
+    if (cv.size > RESUME_MAX) return respond(request, false, 'Your CV is larger than 4 MB. Please upload a smaller file.', 422);
+    if (!RESEND_KEY) { console.error('Career application not sent: RESEND_API_KEY missing'); return respond(request, false, FAIL, 502); }
+    const fileName = `CV - ${app.name.replace(/[^\w .-]/g, '').slice(0, 60) || 'applicant'}.${ext}`;
+    const rows = [['Name', app.name], ['Phone', app.phone], ['Email', email], ['Role', app.role], ['Experience', app.experience], ['Message', app.message]].filter(([, v]) => v);
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: MAIL_FROM, to: CAREERS_TO, reply_to: email,
+          subject: `Job application: ${app.name} - ${app.role}`,
+          html: mailLayout('New job application', `<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #eeeeee;color:#777777;width:130px;vertical-align:top">${escHtml(k)}</td><td style="border-bottom:1px solid #eeeeee">${escHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="margin-top:16px">The CV is attached. Reply to this email to contact the applicant.</p>`),
+          text: rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nThe CV is attached.',
+          attachments: [{ filename: fileName, content: Buffer.from(await cv.arrayBuffer()).toString('base64') }],
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) { console.error('Career email failed', res.status, (await res.text()).slice(0, 300)); return respond(request, false, FAIL, 502); }
+    } catch (e) {
+      console.error('Career email error', e);
+      return respond(request, false, FAIL, 502);
+    }
+    await sendMail({
+      to: [email], subject: 'We have received your application - Kinshu Edtech',
+      html: mailLayout(`Thank you, ${app.name.split(' ')[0]}!`, `<p>We have received your application for <b>${escHtml(app.role)}</b>. If your profile matches an opening, our team will call you on <b>${escHtml(app.phone)}</b>.</p>`),
+      text: `Thank you! We have received your application for ${app.role}. If your profile matches an opening, our team will call you on ${app.phone}.`,
+    });
+    return respond(request, true, 'Thank you! We have received your application.');
   }
 
   if (type === 'newsletter') {
