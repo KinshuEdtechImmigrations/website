@@ -94,9 +94,14 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 1020px) {
   .burger { display: block; }
-  .nav { position: fixed; inset: 116px 0 0 0; background: var(--ink); flex-direction: column; align-items: stretch; padding: 20px; gap: 14px;
-    transform: translateX(100%); transition: transform .3s ease; overflow-y: auto; }
-  .nav-open .nav { transform: none; }
+  /* backdrop-filter would make the header the containing block of the fixed menu and squash it */
+  .header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--ink); }
+  .nav { position: fixed; top: var(--nav-top, 116px); left: 0; right: 0; bottom: 0; z-index: 60; background: var(--ink); flex-direction: column; align-items: stretch;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); gap: 14px;
+    transform: translateX(100%); visibility: hidden; transition: transform .3s ease, visibility .3s; overflow-y: auto; overscroll-behavior: contain; }
+  .nav-open .nav { transform: none; visibility: visible; }
+  .nav > ul > li { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav-cta { justify-content: center; }
   .nav > ul { flex-direction: column; }
   .nav a, .nav button.dd { font-size: 1.1rem; padding: 14px; width: 100%; justify-content: space-between; }
   .nav .menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: rgba(255,255,255,.05); display: none; }
@@ -418,3 +423,6 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .wz-resume input[type=file]:hover,.wz-resume input[type=file]:focus{border-color:var(--red);outline:none}
 .wz-resume input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .wz-hint{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
+
+/* phone menu: centred CTA, hide floating buttons while the menu is open */
+@media (max-width: 1020px) { .nav a.nav-cta { justify-content: center; } .nav-open .kq-float, .nav-open .to-top { display: none; } }

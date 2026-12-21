@@ -25,6 +25,8 @@
   /* mobile nav + dropdowns */
   var burger = $('.burger');
   if (burger) burger.addEventListener('click', function () {
+    var hdr = $('.header');
+    if (hdr) document.documentElement.style.setProperty('--nav-top', Math.max(0, hdr.getBoundingClientRect().bottom) + 'px');
     var open = document.body.classList.toggle('nav-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
