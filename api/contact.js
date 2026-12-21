@@ -50,8 +50,29 @@ export async function POST(request) {
   }
 
   if (type === 'newsletter') {
-    // No mailing list is connected on Vercel yet; keep a record in the function logs.
-    console.log('Newsletter signup:', email);
+    // Saved to the CRM's newsletter list (Marketing / Admin > Newsletter).
+    try {
+      const res = await fetch(`${CRM_URL}/rest/v1/rpc/subscribe_newsletter`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CRM_KEY },
+        body: JSON.stringify({
+          p_email: email,
+          p_page: oneLine(field(form, 'page', 50)) || null,
+          p_utm_source: oneLine(field(form, 'utm_source', 60)) || null,
+          p_utm_campaign: oneLine(field(form, 'utm_campaign', 60)) || null,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      const out = res.ok ? await res.json().catch(() => null) : null;
+      if (!out || out.ok !== true) {
+        console.error('Newsletter save failed', res.status, out ? JSON.stringify(out) : (await res.text().catch(() => '')).slice(0, 300));
+        if (out && out.error === 'invalid_email') return respond(request, false, 'Please enter a valid email address.', 422);
+        return respond(request, false, FAIL, 502);
+      }
+    } catch (e) {
+      console.error('Newsletter save error', e);
+      return respond(request, false, FAIL, 502);
+    }
     return respond(request, true, 'Thank you for subscribing!');
   }
 
