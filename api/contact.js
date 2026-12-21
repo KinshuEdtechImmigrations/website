@@ -18,6 +18,46 @@ const RESUME_TYPES = {
 const CRM_KEY = process.env.CRM_PUBLISHABLE_KEY || 'sb_publishable_9-11BAGAUJEsC-snMXFs3w_S74HWti6';
 const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859-572-3480.';
 
+// Emails go out through Resend from the verified domain kinshuedtech.com.
+// RESEND_API_KEY is a sending-only key kept in Vercel's environment settings.
+// A failed email never fails the form: the lead or signup is already saved in the CRM.
+const RESEND_KEY = process.env.RESEND_API_KEY || '';
+const MAIL_FROM = process.env.MAIL_FROM || 'Kinshu Edtech <no-reply@kinshuedtech.com>';
+const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || 'info@kinshuedtech.com';
+const ALERT_TO = (process.env.ALERT_TO || 'kinshuedtech@gmail.com').split(',').map((v) => v.trim()).filter(Boolean);
+
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function mailLayout(title, bodyHtml) {
+  return `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#212121">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden">
+<tr><td style="background:#212121;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:bold">Kinshu <span style="color:#ff3115">Edtech</span></td></tr>
+<tr><td style="padding:28px;font-size:15px;line-height:1.6">
+<h1 style="margin:0 0 14px;font-size:20px;color:#212121">${escHtml(title)}</h1>
+${bodyHtml}
+</td></tr>
+<tr><td style="padding:18px 28px;background:#fafafa;color:#777777;font-size:12px;line-height:1.5">Kinshu Edtech Pvt. Ltd. &middot; Office No. 9132, 9th Floor, Gaur City Mall, Greater Noida, U.P. 201318<br>+91-859-572-3480 &middot; info@kinshuedtech.com</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+async function sendMail({ to, subject, html, text, replyTo }) {
+  if (!RESEND_KEY) return;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: MAIL_FROM, to, subject, html, text, reply_to: replyTo || MAIL_REPLY_TO }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error('Email failed', res.status, (await res.text()).slice(0, 300));
+  } catch (e) {
+    console.error('Email error', e);
+  }
+}
+
+const sendAll = (mails) => Promise.allSettled(mails.map(sendMail));
+
 function field(form, key, max = 200) {
   const v = form.get(key);
   return typeof v === 'string' ? v.replace(/[\r\0]/g, '').trim().slice(0, max) : '';
@@ -73,6 +113,23 @@ export async function POST(request) {
       console.error('Newsletter save error', e);
       return respond(request, false, FAIL, 502);
     }
+    await sendAll([
+      {
+        to: [email],
+        subject: 'You are subscribed to Kinshu Edtech updates',
+        html: mailLayout('Thanks for subscribing!', `<p>You will now get intake deadlines, fee changes and new work visa routes from Kinshu Edtech, a few times a month.</p>
+<p>Planning to study or work abroad? <a href="https://kinshu-website.vercel.app/contact.html#assessment" style="color:#ff3115;font-weight:bold">Get your free assessment</a> or reply to this email.</p>
+<p style="color:#777777;font-size:13px">Did not sign up? Reply with "unsubscribe" and we will remove you.</p>`),
+        text: 'Thanks for subscribing to Kinshu Edtech updates. You will get intake deadlines, fee changes and new work visa routes a few times a month. Did not sign up? Reply "unsubscribe".',
+      },
+      {
+        to: ALERT_TO,
+        subject: `New newsletter subscriber: ${email}`,
+        html: mailLayout('New newsletter subscriber', `<p><b>${escHtml(email)}</b> subscribed on the website.</p><p>The full list is in the CRM under Newsletter.</p>`),
+        text: `New newsletter subscriber: ${email}. The full list is in the CRM under Newsletter.`,
+        replyTo: email,
+      },
+    ]);
     return respond(request, true, 'Thank you for subscribing!');
   }
 
@@ -146,6 +203,31 @@ export async function POST(request) {
     console.error('CRM lead push error', e);
     return respond(request, false, FAIL, 502);
   }
+
+  const first = data.name.split(' ')[0];
+  const rows = [
+    ['Name', data.name], ['Phone', data.phone], ['Email', email], ['Interested in', data.interest],
+    ['Country', data.country], ['Qualification', data.qualification], ['Resume', resumePath ? `Uploaded (${resumeName}), see the lead's Documents tab in the CRM` : ''],
+    ['Message', data.message], ['Page', data.page], ['UTM source', data.utm_source], ['UTM campaign', data.utm_campaign],
+  ].filter(([, v]) => v);
+  await sendAll([
+    {
+      to: [email],
+      subject: 'We have received your enquiry - Kinshu Edtech',
+      html: mailLayout(`Thank you, ${first}!`, `<p>We have received your request for a free assessment${data.interest ? ` (<b>${escHtml(data.interest)}</b>${data.country ? `, ${escHtml(data.country)}` : ''})` : ''}.</p>
+<p>A counsellor will call you on <b>${escHtml(data.phone)}</b>, usually within one working day.</p>
+<p>Need us sooner? Call or WhatsApp <a href="https://wa.me/918595723480" style="color:#ff3115;font-weight:bold">+91-859-572-3480</a>, or simply reply to this email.</p>`),
+      text: `Thank you, ${first}! We have received your request for a free assessment. A counsellor will call you on ${data.phone}, usually within one working day. Need us sooner? Call or WhatsApp +91-859-572-3480.`,
+    },
+    {
+      to: ALERT_TO,
+      subject: `New enquiry: ${data.name} - ${data.interest}${data.country ? ' - ' + data.country : ''}`,
+      html: mailLayout('New website enquiry', `<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #eeeeee;color:#777777;width:130px;vertical-align:top">${escHtml(k)}</td><td style="border-bottom:1px solid #eeeeee">${escHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>
+<p style="margin-top:16px">This lead is already in the CRM. <a href="https://kinshu-crm.vercel.app" style="color:#ff3115;font-weight:bold">Open the CRM</a></p>`),
+      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nThis lead is already in the CRM.',
+      replyTo: email,
+    },
+  ]);
 
   return respond(request, true, 'Thank you! Our counsellor will contact you shortly.');
 }
