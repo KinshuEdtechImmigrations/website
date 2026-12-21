@@ -175,6 +175,13 @@
     { message: "What does it cost to study in Canada or the USA?", user_template_message: "What does it cost to study in Canada or the USA?" },
     { message: "Book a free assessment with a counsellor", user_template_message: "I want a free assessment" }
   ];
+  // The bubble can be dragged and its spot is remembered; always start it in the right corner.
+  try {
+    for (var i = localStorage.length - 1; i >= 0; i--) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('mcb_widget_position_') === 0) localStorage.removeItem(k);
+    }
+  } catch (e) {}
   (function () {
     var f = window.fetch;
     if (!f) return;
@@ -189,6 +196,7 @@
           m.ad_popup_messages = []; // no pop-up messages beside the chat bubble
           m.ad_show_popups_when_collapsed = false;
           m.color = '#ff3115'; // match the site theme
+          m.button_position = 'right'; // WhatsApp/call buttons sit bottom-left
           data = data || {}; data.metadata = m;
           return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: { 'Content-Type': 'application/json' } });
         }).catch(function () { return res; });
