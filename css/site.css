@@ -271,6 +271,10 @@ td b { color: var(--ink); }
 .quote .who b { display: block; color: var(--ink); }
 .quote .who span { color: var(--muted); font-size: .88rem; }
 .stars { color: #f5a524; letter-spacing: 2px; }
+.quote .who .gav { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; color: #fff; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); flex: none; }
+.grate { grid-column: 1 / -1; text-align: center; margin: 8px 0 0; color: var(--muted); }
+.grate b { color: var(--ink); }
+.grate a { color: var(--red); font-weight: 600; }
 
 /* FAQ */
 .faq { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; }
