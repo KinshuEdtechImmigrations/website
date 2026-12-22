@@ -495,3 +495,13 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 
 .faq-group { font-size: 1.3rem; margin: 34px 0 14px; }
 .faq-group:first-child { margin-top: 0; }
+
+/* B2B partner band */
+.partner { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; background: #212121; color: #cfcfcf; border-radius: 26px; padding: clamp(28px, 5vw, 48px); }
+.partner h2 { color: #fff; margin: 6px 0 10px; }
+.partner p { margin: 0; max-width: 620px; }
+.partner .kicker { color: #ff8a73; }
+.partner-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.partner .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); background: transparent; }
+@media (max-width: 760px) { .partner { grid-template-columns: 1fr; } }
+.topbar .tb-b2b { font-weight: 700; color: #fff; }
