@@ -8,7 +8,7 @@ Business Web Hosting plan runs it (static pages + one PHP file).
 - Form handler: contact.php on Hostinger (PHP + cURL, both on by default)
 - Leads, newsletter, resumes: Kinshu CRM (Supabase), unchanged
 - Emails: Resend, from no-reply@kinshuedtech.com (domain already verified)
-- Chatbot: MyChatBot, loads from its own server
+- Chatbot: Kinshu assistant, loads from https://kinshu-crm.vercel.app/chatbot.js (answers only on kinshuedtech.com, www.kinshuedtech.com and kinshu-website.vercel.app)
 
 ## Steps (hPanel > Websites > kinshuedtech.com > File Manager)
 1. Back up the old site: select everything in public_html > Compress > download the zip.
