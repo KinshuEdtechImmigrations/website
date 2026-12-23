@@ -2,6 +2,9 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Hide deploy metadata
+RedirectMatch 404 /\.git
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Force HTTPS and the non-www address (matches the canonical URLs)
