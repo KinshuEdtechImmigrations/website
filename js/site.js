@@ -115,6 +115,22 @@
     });
   });
 
+  /* analytics: events for Google Tag Manager (dataLayer) */
+  window.dataLayer = window.dataLayer || [];
+  function track(form) {
+    var t = (form.querySelector('[name=form_type]') || {}).value || '';
+    var ev = t === 'newsletter' || form.classList.contains('news-form') ? 'newsletter_signup' : t === 'career' ? 'career_application' : 'generate_lead';
+    var interest = (form.querySelector('[name=interest]:checked') || form.querySelector('[name=interest]:not([type=radio])') || {}).value || '';
+    window.dataLayer.push({ event: ev, form_type: t || form.className || 'form', interest: interest, page_path: location.pathname });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href');
+    if (/wa\.me|whatsapp/i.test(h)) window.dataLayer.push({ event: 'whatsapp_click', link_url: h, page_path: location.pathname });
+    else if (/^tel:/i.test(h)) window.dataLayer.push({ event: 'phone_click', page_path: location.pathname });
+    else if (/^mailto:/i.test(h)) window.dataLayer.push({ event: 'email_click', page_path: location.pathname });
+  });
+
   /* AJAX submit to contact.php */
   function send(form, done) {
     var btn = $('[type=submit]', form);
@@ -124,6 +140,7 @@
     xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
     xhr.onload = function () {
       var r; try { r = JSON.parse(xhr.responseText); } catch (e) { r = { ok: false }; }
+      if (r.ok) track(form);
       if (btn) btn.disabled = false; done(r);
     };
     xhr.onerror = function () { if (btn) btn.disabled = false; done({ ok: false }); };
