@@ -505,3 +505,7 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .partner .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); background: transparent; }
 @media (max-width: 760px) { .partner { grid-template-columns: 1fr; } }
 .topbar .tb-b2b { font-weight: 700; color: #fff; }
+.svc-card { color: inherit; display: block; }
+.svc-card p { color: var(--muted); font-size: .95rem; }
+.more-blogs .guide-card h3 { font-size: 1.08rem; }
+@media (min-width: 1021px) { .nav .menu { min-width: 260px; } .nav .menu a { flex-direction: column; align-items: flex-start; gap: 2px; } }
