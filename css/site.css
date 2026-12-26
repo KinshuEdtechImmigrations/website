@@ -92,7 +92,7 @@ p { margin: 0 0 1em; }
 .nav-open .burger span { opacity: 0; }
 .nav-open .burger::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 1020px) {
+@media (max-width: 1200px) {
   .burger { display: block; }
   /* backdrop-filter would make the header the containing block of the fixed menu and squash it */
   .header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--ink); }
@@ -371,7 +371,7 @@ td b { color: var(--ink); }
 .kq-wa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ping 2.2s infinite; }
 @keyframes ping { 70%, 100% { transform: scale(1.5); opacity: 0; } }
 .kq-call { background: var(--ink); }
-@media (min-width: 1021px) { .kq-call { display: none !important; } }
+@media (min-width: 1201px) { .kq-call { display: none !important; } }
 .to-top { position: fixed; right: 22px; bottom: 100px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #fff;
   cursor: pointer; z-index: 55; opacity: 0; visibility: hidden; transform: translateY(10px); transition: .3s; display: grid; place-items: center; }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
@@ -437,7 +437,7 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .wz-hint{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
 
 /* phone menu: centred CTA, hide floating buttons while the menu is open */
-@media (max-width: 1020px) { .nav a.nav-cta { justify-content: center; } .nav-open .kq-float, .nav-open .to-top { display: none; } }
+@media (max-width: 1200px) { .nav a.nav-cta { justify-content: center; } .nav-open .kq-float, .nav-open .to-top { display: none; } }
 
 /* ---------- ad landing pages ---------- */
 .lp-hero .wrap.lp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(40px, 7vw, 90px) 0; }
@@ -510,7 +510,7 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 .svc-card { color: inherit; display: block; }
 .svc-card p { color: var(--muted); font-size: .95rem; }
 .more-blogs .guide-card h3 { font-size: 1.08rem; }
-@media (min-width: 1021px) { .nav .menu { min-width: 260px; } .nav .menu a { flex-direction: column; align-items: flex-start; gap: 2px; } }
+@media (min-width: 1201px) { .nav .menu { min-width: 260px; } .nav .menu a { flex-direction: column; align-items: flex-start; gap: 2px; } }
 
 /* 13-step assistance process (work visa) */
 .proc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: p; }
@@ -534,3 +534,5 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
   .proc li::before { width: 44px; height: 44px; margin: 0; grid-row: span 2; font-size: .95rem; }
   .proc li:last-child { grid-template-columns: 44px 1fr; align-items: start; }
 }
+/* seven menu items: tighter spacing keeps them on one line inside the 1200px header */
+@media (min-width: 1201px) { .nav a, .nav button.dd { padding: 10px 9px; font-size: .92rem; } .nav > ul { gap: 0; } }
