@@ -87,6 +87,15 @@
   var rot = $('.rot');
   if (rot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var words = (rot.getAttribute('data-words') || '').split('|'), i = 0;
+    var fit = function () {
+      var cur = rot.textContent, max = 0;
+      rot.style.minWidth = '0';
+      words.forEach(function (w) { rot.textContent = w; max = Math.max(max, rot.getBoundingClientRect().width); });
+      rot.textContent = cur; rot.style.minWidth = Math.ceil(max) + 'px';
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
     if (words.length > 1) setInterval(function () {
       i = (i + 1) % words.length;
       rot.classList.remove('swap'); void rot.offsetWidth;

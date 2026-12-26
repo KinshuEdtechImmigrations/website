@@ -382,6 +382,8 @@ td b { color: var(--ink); }
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 .no-js .rv { opacity: 1; transform: none; }
+/* first-screen content is visible at first paint (faster LCP); it still slides up */
+.hero .rv, .phero .rv { opacity: 1; }
 
 /* thank you */
 .thanks { text-align: center; max-width: 640px; margin: 0 auto; }
