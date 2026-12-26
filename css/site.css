@@ -17,7 +17,11 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; font: 400 16.5px/1.65 var(--font); color: var(--text); background: var(--white); overflow-x: clip; }
+body { margin: 0; font: 400 16.5px/1.65 var(--font); color: var(--text); background: #111111; overflow-x: clip; }
+/* the page edges match the dark header and footer, so no white band shows past the footer or when the page bounces on scroll */
+html { background: #111111; }
+main { display: block; background: var(--white); }
+#kinshu-chatbot { display: block; height: 0; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--red); text-decoration: none; }
 a:hover { color: var(--red-dark); }
