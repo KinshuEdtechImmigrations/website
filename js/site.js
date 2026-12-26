@@ -114,6 +114,13 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
     }
+    function fromHash() {
+      var id = location.hash.slice(1), hit = null;
+      tabs.forEach(function (t) { if (t.id === id || t.getAttribute('aria-controls') === id) hit = t; });
+      if (hit) { select(hit); list.scrollIntoView({ block: 'start' }); }
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
     tabs.forEach(function (t, idx) {
       t.addEventListener('click', function () { select(t); });
       t.addEventListener('keydown', function (e) {
