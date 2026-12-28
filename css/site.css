@@ -744,3 +744,19 @@ a svg { vertical-align: middle; }
   .hero-art .badge, .finder { background: rgba(40,40,40,.92); }
   .mbar { background: #fff; }
 }
+
+/* ---------- floating pill header (28 Dec, UD: top bar in a bubble, not solid) ---------- */
+:root { --hdr-space: 88px; }
+html { scroll-padding-top: 104px; }
+.header, .header.scrolled { position: fixed; top: 0; left: 0; right: 0; padding: 12px 0; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; pointer-events: none; }
+.header .wrap { pointer-events: auto; min-height: 64px; padding: 0 8px 0 20px; border-radius: 999px; background: rgba(33,33,33,.6); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 44px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); transition: background .3s; }
+.header.scrolled .wrap { background: rgba(33,33,33,.78); }
+@media (min-width: 1201px) { .header .wrap { -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); } }
+/* phones and tablets: no blur on the pill, so the full-screen menu still opens correctly */
+@media (max-width: 1200px) { .header .wrap { background: rgba(33,33,33,.9); padding: 0 8px 0 16px; } .header.scrolled .wrap { background: rgba(33,33,33,.95); } }
+@media (max-width: 640px) { .header { padding: 8px 0; } .header .wrap { min-height: 58px; } :root { --hdr-space: 76px; } }
+/* make room under the floating header on the first section of every page */
+main#main > .hero:first-child .wrap { padding-top: calc(clamp(50px, 8vw, 100px) + var(--hdr-space)); }
+main#main > .phero:first-child .wrap { padding-top: calc(clamp(60px, 9vw, 110px) + var(--hdr-space)); }
+main#main > .section:first-child { padding-top: calc(clamp(64px, 9vw, 110px) + var(--hdr-space)); }
+.subnav, .subnav { top: var(--hdr-space); }
