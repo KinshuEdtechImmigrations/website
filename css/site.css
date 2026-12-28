@@ -589,7 +589,6 @@ a svg { vertical-align: middle; }
   .kq-float { left: 12px; bottom: 14px; gap: 10px; }
   .kq-float a { width: 48px; height: 48px; }
   .kq-float svg { width: 24px; height: 24px; }
-  .kq-call { display: none !important; }
   .to-top { right: 16px; bottom: 84px; width: 40px; height: 40px; }
   .footer .bottom { padding-bottom: 96px; }
   /* country tabs scroll sideways in one row instead of wrapping into two ragged rows */
