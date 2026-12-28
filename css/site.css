@@ -918,3 +918,6 @@ html[data-theme="light"] .btn-ghost:hover { color: var(--ink); }
 html[data-theme="light"] .theme-toggle .sun { display: block; }
 html[data-theme="light"] .theme-toggle .moon { display: none; }
 @media (max-width: 1200px) { .theme-toggle { margin-left: auto; margin-right: 8px; } }
+html[data-theme="light"] .btn-line { border-color: rgba(33,33,33,.85); }
+html[data-theme="light"] .btn-line:hover { background: #212121; color: #fff; }
+html[data-theme="light"] .btn-ghost-dark { border-color: rgba(0,0,0,.12); }
