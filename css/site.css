@@ -1036,3 +1036,9 @@ html[data-theme] .badge .codes i {
 html[data-theme] .btn-ghost:hover, html[data-theme] .btn-ghost:focus-visible {
   background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.7) !important;
 }
+
+/* ===== tap/hover safety: red buttons keep white text; outline-dark buttons readable on hover ===== */
+.mbar .mb-go:hover, .mbar .mb-go:active, .mbar .mb-go:focus { color: #fff !important; }
+.btn-red:hover, .btn-red:focus-visible, .nav-cta:hover { color: #fff !important; }
+.btn-ghost-dark:hover, .btn-ghost-dark:focus-visible { border-color: var(--red) !important; color: #fff !important; background: rgba(255,255,255,.06) !important; }
+html[data-theme="light"] .btn-ghost-dark:hover, html[data-theme="light"] .btn-ghost-dark:focus-visible { color: var(--red) !important; background: rgba(255,49,21,.06) !important; }
