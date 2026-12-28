@@ -921,3 +921,16 @@ html[data-theme="light"] .theme-toggle .moon { display: none; }
 html[data-theme="light"] .btn-line { border-color: rgba(33,33,33,.85); }
 html[data-theme="light"] .btn-line:hover { background: #212121; color: #fff; }
 html[data-theme="light"] .btn-ghost-dark { border-color: rgba(0,0,0,.12); }
+/* light theme: dark areas (hero, page heroes, dark bands, partner box) keep the dark look, so no white glow on dark */
+html[data-theme="light"] :is(.hero, .phero, .section.dark, .partner, .feat, .proc li:last-child) {
+  --ink: #f4f4f5; --text: #c9c9cf; --muted: #9b9ba3; --mist: #1b1b1f; --line: rgba(255,255,255,.08);
+  --pm-surface: linear-gradient(145deg, #1f1f23, #161619);
+  --pm-shadow: 10px 10px 24px rgba(0,0,0,.55), -6px -6px 18px rgba(255,255,255,.025), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -8px 14px rgba(0,0,0,.28);
+  --pm-shadow-hi: 14px 16px 32px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,49,21,.25);
+  --pm-inset: inset 4px 4px 10px rgba(0,0,0,.55), inset -3px -3px 8px rgba(255,255,255,.03);
+}
+html[data-theme="light"] :is(.hero, .phero, .section.dark) :is(.finder, .card, .hp-badges span, .cost, .doc) { border-color: rgba(255,255,255,.06) !important; }
+html[data-theme="light"] :is(.hero, .phero) .finder label { background: #18181b; }
+html[data-theme="light"] :is(.hero, .phero) :is(.finder select, .finder select option) { background: #18181b; color: #f4f4f5; }
+/* softer glow around the hero finder in both themes */
+.hero .finder { box-shadow: 8px 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06) !important; }
