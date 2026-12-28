@@ -875,3 +875,46 @@ tbody tr:hover { background: rgba(255,255,255,.03); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .guide, .guide-card, .svc-card { background: #1b1b1f !important; }
 }
+
+/* ---------- light version of Kinshu Premium (switch in the header) ---------- */
+html[data-theme="light"] {
+  --ink: #212121; --text: #2a2a2a; --muted: #5a5a5a; --white: #f5f3f2; --mist: #eeebe9; --sky: #fff1ee; --line: rgba(0,0,0,.07);
+  --pm-surface: linear-gradient(145deg, #ffffff, #f1eeec);
+  --pm-shadow: 10px 10px 24px rgba(150,128,122,.26), -8px -8px 20px rgba(255,255,255,.95), inset 0 1px 0 #fff, inset 0 -7px 12px rgba(255,49,21,.05);
+  --pm-shadow-hi: 14px 16px 30px rgba(150,128,122,.32), -8px -8px 20px rgba(255,255,255,.95), inset 0 1px 0 #fff, inset 0 -7px 12px rgba(255,49,21,.06), 0 0 0 1px rgba(255,49,21,.25);
+  --pm-inset: inset 4px 4px 9px rgba(150,128,122,.28), inset -4px -4px 9px #fff;
+  --shadow: 0 18px 40px -18px rgba(33,33,33,.28);
+}
+html[data-theme="light"] main .section:not(.dark), html[data-theme="light"] main .mist { background-color: #f5f3f2 !important;
+  background-image: radial-gradient(620px 460px at 6% 8%, rgba(255,49,21,.10), transparent 70%), radial-gradient(560px 480px at 96% 92%, rgba(255,138,115,.12), transparent 70%), radial-gradient(700px 520px at 60% -10%, rgba(255,190,175,.22), transparent 70%) !important; }
+html[data-theme="light"] main .mist { background-color: #efecea !important; }
+html[data-theme="light"] :is(.card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .panel, .ec-card, .founder, .proc li, .guide, .guide-card, .svc-card, .nav .menu, .hp-badges span, .finder) { border-color: rgba(255,255,255,.9) !important; }
+html[data-theme="light"] .proc li:last-child { background: var(--deep) !important; }
+html[data-theme="light"] .subnav { background: rgba(245,243,242,.85) !important; box-shadow: 0 10px 26px -14px rgba(150,128,122,.5) !important; }
+html[data-theme="light"] :is(.visa-list li, .finder label, .chips.light li, .codes i, .wz-bar) { background: #efecea; }
+html[data-theme="light"] :is(.card .icon, .info .icon, .card.info .icon, .faq summary::after, .founder-pic) { background: #f3f0ee !important; }
+html[data-theme="light"] .table-wrap table td { border-color: rgba(0,0,0,.06); }
+html[data-theme="light"] tbody tr:hover { background: rgba(255,49,21,.04); }
+html[data-theme="light"] :is(.tabs button, .filters button) { border-color: rgba(255,255,255,.9) !important; box-shadow: 6px 6px 14px rgba(150,128,122,.25), -5px -5px 12px #fff !important; }
+html[data-theme="light"] :is(.tabs button[aria-selected="true"], .filters button[aria-pressed="true"]) { box-shadow: inset 0 -4px 8px rgba(0,0,0,.2), 0 10px 22px -10px rgba(255,49,21,.6) !important; }
+html[data-theme="light"] :is(.field input, .field select, .field textarea, .wz-resume input[type=file], .field input[type=file]) { background: #f1eeec; }
+html[data-theme="light"] .opt label { border-color: rgba(255,255,255,.9) !important; box-shadow: 6px 6px 16px rgba(150,128,122,.25), -5px -5px 12px #fff !important; }
+html[data-theme="light"] .opt input:checked + label { background: #fff1ee !important; border-color: var(--red) !important; }
+html[data-theme="light"] :is(.finder select, .finder select option) { background: #f1eeec; color: var(--ink); }
+html[data-theme="light"] :is(.partner, .duo .partner) { background: linear-gradient(145deg, #26262a, #18181b) !important; }
+html[data-theme="light"] .partner h2 { color: #fff; }
+html[data-theme="light"] .quote::before { color: rgba(255,49,21,.2); }
+html[data-theme="light"] .pic { border-color: #fff; }
+html[data-theme="light"] .btn-ghost:hover { color: var(--ink); }
+@media (max-width: 1200px) { html[data-theme="light"] .nav .menu { background: rgba(255,255,255,.05) !important; box-shadow: none !important; border: 0 !important; } }
+@media (max-width: 640px) { html[data-theme="light"] .mbar { background: rgba(245,243,242,.92) !important; border-top-color: rgba(0,0,0,.06); } html[data-theme="light"] .mbar a:not(.mb-go) { background: #fff; color: var(--ink); box-shadow: 4px 4px 10px rgba(150,128,122,.25), -3px -3px 8px #fff; } }
+
+/* the light / dark switch */
+.theme-toggle { flex: none; width: 44px; height: 44px; margin-left: 8px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; cursor: pointer; pointer-events: auto;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.3), inset 0 2px 4px rgba(255,255,255,.08); transition: background .2s, transform .2s; }
+.theme-toggle:hover { background: rgba(255,255,255,.16); transform: rotate(-12deg); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .sun { display: none; }
+html[data-theme="light"] .theme-toggle .sun { display: block; }
+html[data-theme="light"] .theme-toggle .moon { display: none; }
+@media (max-width: 1200px) { .theme-toggle { margin-left: auto; margin-right: 8px; } }
