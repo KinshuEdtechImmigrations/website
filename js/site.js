@@ -339,3 +339,44 @@
     });
   });
 })();
+
+/* ---------- redesign v2 (test site only) ---------- */
+function kqFind(f) {
+  var g = f.goal.value, c = f.country.value;
+  var map = {
+    study: { canada: 'canada.html', uk: 'uk.html', usa: 'usa.html', australia: 'australia.html', germany: 'germany.html', europe: 'student-visa.html#destinations' },
+    work: { germany: 'guide-work-in-germany-from-india.html', europe: 'guide-europe-jobs-from-india-2027.html', canada: 'work-visa.html', uk: 'work-visa.html', usa: 'work-visa.html', australia: 'work-visa.html' },
+    visit: { europe: 'schengen-visa.html', germany: 'schengen-visa.html' }
+  };
+  location.href = (map[g] && map[g][c]) || (g === 'visit' ? 'tourist-visa.html' : 'contact.html#assessment');
+  return false;
+}
+(function () {
+  /* mobile quick-action bar */
+  var bar = document.createElement('nav');
+  bar.className = 'mbar'; bar.setAttribute('aria-label', 'Quick actions');
+  bar.innerHTML = '<a class="mb-call" href="tel:+918595723480">Call</a><a class="mb-wa" href="https://wa.me/918595723480" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="contact.html#assessment">Free assessment</a>';
+  document.body.appendChild(bar);
+  /* blog filters */
+  var fb = document.querySelectorAll('.filters button');
+  if (fb.length) {
+    var cards = document.querySelectorAll('.guide-card');
+    fb.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-f');
+        fb.forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        cards.forEach(function (card) {
+          var k = (card.querySelector('.kicker') || {}).textContent || '';
+          var work = !!card.closest('#europe-countries') || k.trim() === 'Europe';
+          var show = f === 'all' || (f === 'work' ? work : f === 'study' ? !work : k.trim() === f);
+          card.style.display = show ? '' : 'none';
+          if (show) card.classList.add('in');
+        });
+        document.querySelectorAll('main section').forEach(function (sec) {
+          var cs = sec.querySelectorAll('.guide-card');
+          if (cs.length) sec.style.display = Array.prototype.some.call(cs, function (c) { return c.style.display !== 'none'; }) ? '' : 'none';
+        });
+      });
+    });
+  }
+})();

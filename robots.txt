@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /contact.php
-Disallow: /thank-you.html
-
-Sitemap: https://kinshuedtech.com/sitemap.xml
+Disallow: /
