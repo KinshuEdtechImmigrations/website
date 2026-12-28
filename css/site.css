@@ -599,8 +599,6 @@ a svg { vertical-align: middle; }
 }
 
 /* ---------- redesign v2 (test site only, same colours) ---------- */
-.hero .wrap { padding-bottom: 0; align-items: end; }
-.hero .wrap > div:first-child { padding-bottom: clamp(50px, 8vw, 100px); }
 .finder { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 8px; background: #fff; border-radius: 18px; padding: 8px; max-width: 620px; margin: 30px 0 14px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); }
 .finder label { display: block; padding: 8px 14px; border-radius: 12px; background: var(--mist); }
 .finder label span { display: block; color: var(--muted); font-weight: 600; font-size: .78rem; }
@@ -663,7 +661,6 @@ a svg { vertical-align: middle; }
   .nav-open .mbar { display: none; }
 }
 @media (max-width: 980px) {
-  .hero .wrap > div:first-child { padding-bottom: 10px; }
   .statbar .wrap, .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .statbar .wrap > div:nth-child(2), .facts > div:nth-child(2) { border-right: 0; }
   .duo, .feat { grid-template-columns: minmax(0,1fr); }
@@ -676,3 +673,11 @@ a svg { vertical-align: middle; }
   .opts:has(> .opt:nth-child(3):last-child) label { flex-direction: row; align-items: center; }
 }
 @media (max-width: 640px) { .to-top { bottom: 150px; } }
+/* floating hero badges (UD picked this style, 28 Dec) */
+.hero-art .badge .ic { color: var(--red); background: var(--rose, #fff1ee); }
+.hero-art .badge .ic svg { width: 22px; height: 22px; }
+.codes { display: flex; gap: 4px; }
+.codes i { font-style: normal; font-weight: 800; font-size: .72rem; letter-spacing: .02em; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mist); border: 1px solid var(--line); }
+.hero-art .b3 { right: 18px; bottom: -14px; animation-delay: -1.2s; }
+.hero-art .b3 .stars { color: #b45309; letter-spacing: 1px; font-weight: 700; }
+@media (max-width: 640px) { .hero-art .b3 { display: none; } .codes i { width: 26px; height: 26px; font-size: .66rem; } }
