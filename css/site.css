@@ -681,3 +681,14 @@ a svg { vertical-align: middle; }
 .hero-art .b3 { right: 18px; bottom: -14px; animation-delay: -1.2s; }
 .hero-art .b3 .stars { color: #b45309; letter-spacing: 1px; font-weight: 700; }
 @media (max-width: 640px) { .hero-art .b3 { display: none; } .codes i { width: 26px; height: 26px; font-size: .66rem; } }
+/* contact details moved from the top bar into the Contact menu (28 Dec) */
+@media (min-width: 1201px) { .nav .dd-contact > .menu { left: auto; right: 0; min-width: 290px; } }
+.nav .menu-social { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 6px; margin-top: 4px; border-top: 1px solid var(--line); }
+.nav .menu-social span { color: var(--muted); font-weight: 600; font-size: .82rem; }
+.nav .menu-social .social a { width: 32px; height: 32px; padding: 0; color: var(--ink); background: var(--mist); }
+.nav .menu-social .social a:hover { background: var(--red); color: #fff; }
+@media (max-width: 1200px) {
+  .nav .menu-social { border-top-color: rgba(255,255,255,.1); }
+  .nav .menu-social span { color: #9a9a9a; }
+  .nav .menu-social .social a { color: #e8e8e8; background: rgba(255,255,255,.08); }
+}
