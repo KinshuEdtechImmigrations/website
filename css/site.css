@@ -1027,3 +1027,7 @@ html[data-theme] .badge .codes i {
   color: #fff !important; border: 2px solid var(--red) !important; font: 800 11px/1 var(--font) !important;
   letter-spacing: .02em; box-shadow: 0 4px 10px rgba(0,0,0,.35) !important; text-shadow: none !important;
 }
+
+/* ===== image cards keep white text on hover (no red-on-red) ===== */
+.path, .path:hover, .dest, .dest:hover { color: #fff !important; }
+.path:hover .tag, .path .tag, .path li, .path:hover li, .dest:hover .tag { color: #fff !important; }
