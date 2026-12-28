@@ -1042,3 +1042,15 @@ html[data-theme] .btn-ghost:hover, html[data-theme] .btn-ghost:focus-visible {
 .btn-red:hover, .btn-red:focus-visible, .nav-cta:hover { color: #fff !important; }
 .btn-ghost-dark:hover, .btn-ghost-dark:focus-visible { border-color: var(--red) !important; color: #fff !important; background: rgba(255,255,255,.06) !important; }
 html[data-theme="light"] .btn-ghost-dark:hover, html[data-theme="light"] .btn-ghost-dark:focus-visible { color: var(--red) !important; background: rgba(255,49,21,.06) !important; }
+
+/* about: seven steps — keep sub-lines on one baseline when a title wraps */
+@media (min-width: 981px) { .steps b { min-height: 2.7em; display: flex; align-items: flex-start; justify-content: center; line-height: 1.35; } }
+
+/* light theme: FAQ plus icon matches the other light icon tiles (pseudo-elements can't sit inside :is) */
+html[data-theme="light"] .faq summary::after { background: #f3f0ee !important; color: var(--red) !important; box-shadow: inset 2px 2px 5px rgba(0,0,0,.08), inset -2px -2px 5px rgba(255,255,255,.9) !important; }
+html[data-theme] .faq details[open] summary::after { background: var(--red) !important; color: #fff !important; box-shadow: none !important; }
+
+/* light theme: forms that sit on a dark hero (landing pages) keep dark fields, so typed text and "Choose one" stay readable */
+html[data-theme="light"] :is(.hero, .phero, .section.dark) :is(.field input, .field select, .field textarea, .field input[type=file]) { background: #151518 !important; color: #f4f4f5 !important; }
+html[data-theme="light"] :is(.hero, .phero, .section.dark) .field select option { background: #18181b; color: #f4f4f5; }
+html[data-theme="light"] :is(.hero, .phero, .section.dark) .field :is(input, textarea)::placeholder { color: #8a8a93; }
