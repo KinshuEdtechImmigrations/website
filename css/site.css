@@ -692,3 +692,4 @@ a svg { vertical-align: middle; }
   .nav .menu-social span { color: #9a9a9a; }
   .nav .menu-social .social a { color: #e8e8e8; background: rgba(255,255,255,.08); }
 }
+.nav .menu .menu-social .social a { display: grid; place-items: center; padding: 0; width: 32px; height: 32px; } .nav .menu .menu-social .social svg { width: 15px; height: 15px; }
