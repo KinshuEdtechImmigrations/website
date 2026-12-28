@@ -1023,7 +1023,7 @@ html[data-theme="light"] .key-facts { border-color: rgba(255,255,255,.9); border
 
 /* ===== Top destinations country circles (.codes i): readable in both themes ===== */
 html[data-theme] .badge .codes i {
-  width: 34px; height: 34px; background: linear-gradient(145deg, #ff4a2e, #c41a04) !important;
-  color: #fff !important; border: 2px solid #18181b !important; font: 800 11px/1 var(--font) !important;
+  width: 34px; height: 34px; background: #18181b !important;
+  color: #fff !important; border: 2px solid var(--red) !important; font: 800 11px/1 var(--font) !important;
   letter-spacing: .02em; box-shadow: 0 4px 10px rgba(0,0,0,.35) !important; text-shadow: none !important;
 }
