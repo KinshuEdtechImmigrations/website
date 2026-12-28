@@ -806,3 +806,72 @@ main .mist { background-color: #f1f1f1; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .guide, .guide-card, .svc-card { background: #fff; }
 }
+
+/* ---------- Kinshu Premium: dark + soft UI + clay + aurora (28 Dec, UD's mix) ---------- */
+:root {
+  --ink: #f4f4f5; --text: #c9c9cf; --muted: #9b9ba3; --white: #121214; --mist: #1b1b1f; --sky: rgba(255,49,21,.16);
+  --line: rgba(255,255,255,.08); --deep: #0d0d0f;
+  --pm-surface: linear-gradient(145deg, #1f1f23, #161619);
+  --pm-shadow: 10px 10px 24px rgba(0,0,0,.55), -6px -6px 18px rgba(255,255,255,.025), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -8px 14px rgba(0,0,0,.28);
+  --pm-shadow-hi: 14px 16px 32px rgba(0,0,0,.6), -6px -6px 18px rgba(255,255,255,.03), inset 0 1px 0 rgba(255,255,255,.08), inset 0 -8px 14px rgba(0,0,0,.28), 0 0 0 1px rgba(255,49,21,.25);
+  --pm-inset: inset 4px 4px 10px rgba(0,0,0,.55), inset -3px -3px 8px rgba(255,255,255,.03);
+  --shadow: 0 20px 44px -18px rgba(0,0,0,.7);
+}
+main { background: var(--white); }
+body { color: var(--text); }
+/* places that used charcoal as a background keep a deep dark */
+.section.dark, .hero, .phero, th, .kq-call, .to-top, .feat, .proc li:last-child { background-color: var(--deep); }
+.proc li:last-child { border-color: rgba(255,255,255,.06); }
+th { color: #fff; }
+@media (max-width: 1200px) { .nav { background: var(--deep); } }
+
+/* aurora: every light section gets slow red, coral and maroon light */
+main .section:not(.dark), main .mist { background-color: #121214 !important;
+  background-image: radial-gradient(620px 460px at 6% 8%, rgba(255,49,21,.14), transparent 70%), radial-gradient(560px 480px at 96% 92%, rgba(255,120,92,.10), transparent 70%), radial-gradient(700px 520px at 60% -10%, rgba(122,26,13,.22), transparent 70%) !important; }
+main .mist { background-color: #151518 !important; }
+.hero::before { width: 900px; height: 700px; right: -220px; top: -300px; background: radial-gradient(closest-side, rgba(255,49,21,.55), rgba(255,49,21,0)) !important; filter: blur(30px); animation: pm-drift 16s ease-in-out infinite alternate; }
+.hero::after { width: 760px; height: 600px; left: -260px; bottom: -320px; background: radial-gradient(closest-side, rgba(255,138,115,.35), rgba(122,26,13,0)) !important; filter: blur(40px); animation: pm-drift 20s ease-in-out infinite alternate-reverse; }
+.phero::after { background: radial-gradient(circle, rgba(255,49,21,.5), transparent 65%) !important; filter: blur(20px); animation: pm-drift 18s ease-in-out infinite alternate; }
+@keyframes pm-drift { to { transform: translate(60px, 40px) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero::after, .phero::after { animation: none; } }
+
+/* soft UI + clay surfaces */
+.card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .panel, .ec-card, .founder, .proc li, .guide, .guide-card, .svc-card, .subnav, .nav .menu, .hp-badges span, .finder {
+  background: var(--pm-surface) !important; border: 1px solid rgba(255,255,255,.05) !important; box-shadow: var(--pm-shadow) !important; color: var(--text); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.card:not(.dark .card), .cost, .quote, .panel, .proc li, .guide-card, .svc-card { border-radius: 24px; }
+.card:not(.dark .card):hover, .guide-card:hover, .svc-card:hover, .proc li:hover { box-shadow: var(--pm-shadow-hi) !important; transform: translateY(-3px); }
+.faq details[open] { box-shadow: var(--pm-shadow-hi) !important; }
+.subnav { border-radius: 0; box-shadow: 0 10px 30px -10px rgba(0,0,0,.7) !important; background: rgba(18,18,20,.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.subnav a { color: var(--muted); }
+.nav .menu a:hover { background: rgba(255,255,255,.04); }
+.visa-list li, .finder label, .chips.light li, .codes i, .wz-bar { background: #18181b; box-shadow: var(--pm-inset); border-color: transparent; }
+.table-wrap table td { border-color: rgba(255,255,255,.06); }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+/* icon tiles and step bubbles: pressed-in soft UI */
+.card .icon, .info .icon, .card.info .icon, .faq summary::after, .founder-pic { background: #18181b !important; box-shadow: var(--pm-inset) !important; color: var(--red); }
+.steps li::before, .proc li::before { background: var(--pm-surface) !important; border: 1px solid rgba(255,49,21,.5) !important; box-shadow: var(--pm-shadow) !important; color: #ff6a52 !important; }
+/* buttons: clay red */
+.btn-primary, .btn-red, .wz-next, .btn[type=submit], .news button { box-shadow: inset 0 -5px 10px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.18), 0 12px 26px -10px rgba(255,49,21,.75); }
+.btn-ghost:hover { color: #111; }
+.btn-line { border-color: rgba(255,255,255,.3); }
+.btn-line:hover { background: #fff; color: #111; }
+.btn-ghost-dark { border-color: rgba(255,255,255,.14); }
+.tabs button, .filters button { background: var(--pm-surface) !important; border: 1px solid rgba(255,255,255,.05) !important; color: var(--text) !important; box-shadow: 6px 6px 14px rgba(0,0,0,.5), -4px -4px 10px rgba(255,255,255,.025) !important; }
+.tabs button[aria-selected="true"], .filters button[aria-pressed="true"] { background: var(--red) !important; color: #fff !important; box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), 0 10px 22px -10px rgba(255,49,21,.75) !important; }
+/* forms */
+.field input, .field select, .field textarea, .wz-resume input[type=file], .field input[type=file] { background: #151518; color: var(--ink); border-color: transparent; box-shadow: var(--pm-inset); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); }
+.opt label { background: var(--pm-surface) !important; border: 2px solid rgba(255,255,255,.05) !important; box-shadow: 6px 6px 16px rgba(0,0,0,.5), -4px -4px 10px rgba(255,255,255,.025) !important; color: var(--text); }
+.opt input:checked + label { background: rgba(255,49,21,.14) !important; border-color: var(--red) !important; }
+.finder select, .finder select option { color: var(--ink); background: #18181b; }
+/* home bits */
+.hero-art .badge { color: #fff; }
+.partner, .duo .partner { background: var(--pm-surface) !important; box-shadow: var(--pm-shadow); }
+.quote::before { color: rgba(255,49,21,.35); }
+.pic { border-color: rgba(255,255,255,.06); box-shadow: var(--pm-shadow); }
+.dest .in, .path .in { background: rgba(10,10,12,.45); }
+/* phone bar */
+@media (max-width: 640px) { .mbar { background: rgba(18,18,20,.9) !important; border-top: 1px solid rgba(255,255,255,.06); } .mbar a { background: #1b1b1f; color: var(--ink); box-shadow: var(--pm-inset); } .mbar a.mb-go { background: var(--red); color: #fff; box-shadow: inset 0 -4px 8px rgba(0,0,0,.25); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .guide, .guide-card, .svc-card { background: #1b1b1f !important; }
+}

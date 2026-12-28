@@ -149,6 +149,21 @@ section.theme{max-width:1180px;margin:0 auto;padding:40px 24px}
 .t-edit .card h4{font-family:Fraunces,Georgia,serif;font-size:20px}
 .t-edit .stat b{font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--red)}
 
+/* 9. Kinshu Premium mix: dark + soft UI + clay + aurora */
+.t-mix{background:#121214;color:#c9c9cf}
+.t-mix::before,.t-mix::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(50px)}
+.t-mix::before{width:640px;height:480px;right:-160px;top:-200px;background:radial-gradient(closest-side,rgba(255,49,21,.55),transparent);animation:drift 16s ease-in-out infinite alternate}
+.t-mix::after{width:560px;height:440px;left:-180px;bottom:-220px;background:radial-gradient(closest-side,rgba(255,138,115,.3),transparent);animation:drift 20s ease-in-out infinite alternate-reverse}
+.t-mix .hero h3,.t-mix .card h4,.t-mix .logo{color:#f4f4f5}
+.t-mix .nav{margin:14px;border-radius:999px;background:rgba(28,28,32,.75);backdrop-filter:blur(14px);box-shadow:10px 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.t-mix .links{color:#c9c9cf}
+.t-mix .card,.t-mix .stat{background:linear-gradient(145deg,#1f1f23,#161619);border:1px solid rgba(255,255,255,.05);border-radius:24px;box-shadow:10px 10px 24px rgba(0,0,0,.55),-6px -6px 18px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -8px 14px rgba(0,0,0,.28)}
+.t-mix .code{background:#18181b;color:#ff6a52;box-shadow:inset 4px 4px 10px rgba(0,0,0,.55),inset -3px -3px 8px rgba(255,255,255,.03)}
+.t-mix .stat b{color:#fff}
+.t-mix .btn-p{box-shadow:inset 0 -5px 10px rgba(0,0,0,.25),inset 0 3px 6px rgba(255,255,255,.18),0 12px 26px -10px rgba(255,49,21,.75)}
+.t-mix .btn-g{color:#f4f4f5;border-color:rgba(255,255,255,.25)}
+.t-mix .photo{box-shadow:10px 10px 24px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.06)}
+
 .note{max-width:1180px;margin:0 auto;padding:24px 24px 60px;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -157,14 +172,15 @@ section.theme{max-width:1180px;margin:0 auto;padding:40px 24px}
   <h1>Kinshu ke liye theme examples</h1>
   <p>Har example me wahi Kinshu colours (red #ff3115 aur charcoal #212121) aur wahi hero, cards aur rating hai, sirf style badla hai. Ye sirf test page hai, main site pe kuch nahi badla.</p>
   <nav class="jump" aria-label="Themes">
-    <a href="#glass">0. Glass (abhi wala)</a><a href="#bento">1. Bento grid</a><a href="#dark">2. Dark mode</a><a href="#neu">3. Neumorphism</a><a href="#clay">4. Claymorphism</a><a href="#flat">5. Minimal / flat</a><a href="#aurora">6. Aurora gradient</a><a href="#brut">7. Neo-brutalism</a><a href="#edit">8. Editorial</a>
+    <a href="#mix">Kinshu Premium (aapka mix)</a><a href="#glass">0. Glass</a><a href="#bento">1. Bento grid</a><a href="#dark">2. Dark mode</a><a href="#neu">3. Neumorphism</a><a href="#clay">4. Claymorphism</a><a href="#flat">5. Minimal / flat</a><a href="#aurora">6. Aurora gradient</a><a href="#brut">7. Neo-brutalism</a><a href="#edit">8. Editorial</a>
   </nav>
 </header>
 <main id="themes"></main>
 <p class="note">Pasand aaye style ka number batao, wo poori test site pe laga dunga.</p>
 <script>
 var themes = [
-  ['glass','t-glass','Glass (abhi wala)','Frosted cards aur floating bubble header. Ye abhi test site pe laga hai.','hi','Accha fit'],
+  ['mix','t-mix','Kinshu Premium (aapka mix)','Dark mode ke upar soft UI cards, clay jaise red buttons aur chalti hui aurora light. Ye ab poori test site pe laga hai.','hi','Aapki pasand'],
+  ['glass','t-glass','Glass (abhi wala)','Frosted cards aur floating bubble header. Pehle test site pe ye laga tha.','hi','Accha fit'],
   ['bento','t-bento','Bento grid','Alag-alag size ke box tiles, Apple jaisa. Services, countries aur rating ek nazar me dikhte hain.','hi','Best fit'],
   ['dark','t-dark','Dark mode','Poori site charcoal pe, red highlight ke saath. Premium aur modern lagta hai.','hi','Accha fit'],
   ['neu','t-neu','Neumorphism','Soft uthe hue cards aur buttons. Saaf hai, par text aur buttons kam ubhar ke aate hain.','mid','Theek'],
