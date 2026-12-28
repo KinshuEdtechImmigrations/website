@@ -1031,3 +1031,8 @@ html[data-theme] .badge .codes i {
 /* ===== image cards keep white text on hover (no red-on-red) ===== */
 .path, .path:hover, .dest, .dest:hover { color: #fff !important; }
 .path:hover .tag, .path .tag, .path li, .path:hover li, .dest:hover .tag { color: #fff !important; }
+
+/* ===== ghost buttons (Partner login, WhatsApp us, Call...) keep white text on hover in both themes ===== */
+html[data-theme] .btn-ghost:hover, html[data-theme] .btn-ghost:focus-visible {
+  background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.7) !important;
+}
