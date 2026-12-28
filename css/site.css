@@ -934,3 +934,5 @@ html[data-theme="light"] :is(.hero, .phero) .finder label { background: #18181b;
 html[data-theme="light"] :is(.hero, .phero) :is(.finder select, .finder select option) { background: #18181b; color: #f4f4f5; }
 /* softer glow around the hero finder in both themes */
 .hero .finder { box-shadow: 8px 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06) !important; }
+/* table headers: solid dark with a red line, in both themes (was a grey see-through bar) */
+.table-wrap table th, th { background: var(--deep) !important; color: #fff; border-bottom: 2px solid var(--red); }
