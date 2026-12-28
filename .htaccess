@@ -5,6 +5,11 @@ ErrorDocument 404 /404.html
 # Hide deploy metadata
 RedirectMatch 404 /\.git
 
+# Old pages from the previous site, still in Google: send visitors to the closest current page
+Redirect 301 /courses.html https://kinshuedtech.com/education-consultant-greater-noida.html
+Redirect 301 /events.html https://kinshuedtech.com/blog.html
+Redirect 301 /teachers.html https://kinshuedtech.com/careers.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Force HTTPS and the non-www address (matches the canonical URLs)

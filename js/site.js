@@ -87,6 +87,15 @@
   var rot = $('.rot');
   if (rot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var words = (rot.getAttribute('data-words') || '').split('|'), i = 0;
+    var fit = function () {
+      var cur = rot.textContent, max = 0;
+      rot.style.minWidth = '0';
+      words.forEach(function (w) { rot.textContent = w; max = Math.max(max, rot.getBoundingClientRect().width); });
+      rot.textContent = cur; rot.style.minWidth = Math.ceil(max) + 'px';
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
     if (words.length > 1) setInterval(function () {
       i = (i + 1) % words.length;
       rot.classList.remove('swap'); void rot.offsetWidth;
@@ -105,6 +114,13 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
     }
+    function fromHash() {
+      var id = location.hash.slice(1), hit = null;
+      tabs.forEach(function (t) { if (t.id === id || t.getAttribute('aria-controls') === id) hit = t; });
+      if (hit) { select(hit); list.scrollIntoView({ block: 'start' }); }
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
     tabs.forEach(function (t, idx) {
       t.addEventListener('click', function () { select(t); });
       t.addEventListener('keydown', function (e) {
