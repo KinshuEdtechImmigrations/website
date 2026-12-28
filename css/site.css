@@ -871,7 +871,7 @@ tbody tr:hover { background: rgba(255,255,255,.03); }
 .pic { border-color: rgba(255,255,255,.06); box-shadow: var(--pm-shadow); }
 .dest .in, .path .in { background: rgba(10,10,12,.45); }
 /* phone bar */
-@media (max-width: 640px) { .mbar { background: rgba(18,18,20,.9) !important; border-top: 1px solid rgba(255,255,255,.06); } .mbar a { background: #1b1b1f; color: var(--ink); box-shadow: var(--pm-inset); } .mbar a.mb-go { background: var(--red); color: #fff; box-shadow: inset 0 -4px 8px rgba(0,0,0,.25); } }
+@media (max-width: 640px) { .mbar { background: rgba(18,18,20,.9) !important; border-top: 1px solid rgba(255,255,255,.06); } .mbar a, .mbar a:not(.mb-go) { background: #1b1b1f; border-color: rgba(255,255,255,.05); color: var(--ink); box-shadow: var(--pm-inset); } .mbar a.mb-go { background: var(--red); color: #fff; box-shadow: inset 0 -4px 8px rgba(0,0,0,.25); } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card:not(.dark .card), .doc, .cost, .quote, .faq details, .table-wrap, .wizard, .guide, .guide-card, .svc-card { background: #1b1b1f !important; }
 }
