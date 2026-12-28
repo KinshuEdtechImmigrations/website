@@ -697,3 +697,50 @@ a svg { vertical-align: middle; }
 .card.info.follow .social a { width: 38px; height: 38px; background: var(--mist); color: var(--ink); }
 .card.info.follow .social a:hover { background: var(--red); color: #fff; }
 .card.info.follow .social svg { width: 17px; height: 17px; }
+
+/* ---------- glassmorphism layer (test site, 28 Dec, same colours) ---------- */
+:root { --glass: rgba(255,255,255,.08); --glass-2: rgba(255,255,255,.14); --glass-line: rgba(255,255,255,.18); }
+@media (min-width: 1201px) {
+  .header { background: rgba(33,33,33,.58); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,.07); }
+  .nav .menu { background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255,255,255,.6); }
+}
+/* hero: frosted badges, finder and chips over the red glow */
+.hero { isolation: isolate; }
+.hero-art::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; right: -12%; top: -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,49,21,.55), transparent 65%); filter: blur(10px); z-index: -1; }
+.hero-art .badge { background: rgba(255,255,255,.14); color: #fff; border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: 0 20px 40px -18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+.hero-art .badge small { color: #dcdcdc; }
+.hero-art .badge .ic { background: rgba(255,49,21,.9); color: #fff; }
+.codes i { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.28); color: #fff; }
+.hero-art .b3 .stars { color: #ffc861; }
+.finder { background: rgba(255,255,255,.08); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18); }
+.finder label { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+.finder label span { color: #bdbdbd; }
+.finder select { color: #fff; }
+.finder select option { color: var(--ink); background: #fff; }
+.chips li { border: 1px solid rgba(255,255,255,.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* stats strip and dark sections */
+.statbar { background: linear-gradient(180deg, rgba(17,17,17,.92), #111); }
+.dark { position: relative; isolation: isolate; overflow: hidden; }
+.dark::after { content: ""; position: absolute; width: 520px; aspect-ratio: 1; left: -160px; top: 10%; border-radius: 50%; background: radial-gradient(circle, rgba(255,49,21,.28), transparent 65%); z-index: -1; pointer-events: none; }
+.dark .card, .stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+/* image cards: frosted caption panels */
+.dest .in, .path .in { margin: 12px; width: calc(100% - 24px); border-radius: 16px; background: rgba(33,33,33,.28); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); }
+.dest .in { padding: 16px 18px; }
+.path .in { padding: 26px; }
+.dest::before { background: linear-gradient(180deg, transparent 55%, rgba(33,33,33,.55)); }
+/* page heroes: frosted facts strip */
+.facts { background: rgba(255,255,255,.08); border-color: var(--glass-line); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); }
+/* partner band: glow behind a glass panel */
+.duo .partner { position: relative; isolation: isolate; overflow: hidden; background: rgba(33,33,33,.92); }
+.duo .partner::before { content: ""; position: absolute; width: 380px; aspect-ratio: 1; right: -120px; bottom: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(255,49,21,.45), transparent 65%); z-index: -1; }
+.duo .cta { position: relative; overflow: hidden; isolation: isolate; }
+.duo .cta::before { content: ""; position: absolute; inset: auto -80px -120px auto; width: 300px; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: -1; }
+/* phone bar */
+@media (max-width: 640px) {
+  .mbar { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); border-top: 1px solid rgba(255,255,255,.6); }
+  .mbar a:not(.mb-go) { background: rgba(255,255,255,.65); border: 1px solid rgba(0,0,0,.06); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-art .badge, .finder { background: rgba(40,40,40,.92); }
+  .mbar { background: #fff; }
+}
