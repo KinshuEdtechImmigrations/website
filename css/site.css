@@ -796,7 +796,7 @@ main .mist { background-color: #f1f1f1; }
 /* footer: dark glass */
 .footer { position: relative; isolation: isolate; overflow: hidden; }
 .footer::before { content: ""; position: absolute; width: 640px; aspect-ratio: 1; left: -220px; top: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,49,21,.22), transparent 65%); z-index: -1; }
-.footer .ft-news, .footer .news-form { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 18px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.footer .ft-news { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 18px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .news input { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
 /* guide articles: reading text sits on a glass sheet */
 .guide { background: rgba(255,255,255,.62); border: 1px solid var(--lg-line); border-radius: 24px; padding: clamp(22px, 4vw, 44px); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); box-shadow: var(--lg-shadow); }
