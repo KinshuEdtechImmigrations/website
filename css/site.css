@@ -693,3 +693,7 @@ a svg { vertical-align: middle; }
   .nav .menu-social .social a { color: #e8e8e8; background: rgba(255,255,255,.08); }
 }
 .nav .menu .menu-social .social a { display: grid; place-items: center; padding: 0; width: 32px; height: 32px; } .nav .menu .menu-social .social svg { width: 15px; height: 15px; }
+.card.info.follow { justify-content: space-between; flex-wrap: wrap; }
+.card.info.follow .social a { width: 38px; height: 38px; background: var(--mist); color: var(--ink); }
+.card.info.follow .social a:hover { background: var(--red); color: #fff; }
+.card.info.follow .social svg { width: 17px; height: 17px; }
