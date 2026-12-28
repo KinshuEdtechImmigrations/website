@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Design C: Mobile-first | Kinshu preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+body{padding-bottom:78px}
+.tag{position:fixed;top:10px;right:10px;z-index:99;background:#111;color:#fff;font:700 12px var(--font);padding:6px 12px;border-radius:99px}
+.c-head{background:var(--ink);position:sticky;top:0;z-index:20}
+.c-head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.c-head img{width:120px}
+.c-head .burger{display:block}
+.c-hero{background:var(--ink);color:#ccc;padding:26px 0 30px}
+.c-hero h1{color:#fff;font-size:clamp(2rem,7.5vw,3.2rem)}
+.c-hero h1 span{color:var(--red);display:block}
+.c-hero img{border-radius:20px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-top:20px}
+.c-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-28px;position:relative}
+.c-quick a{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:18px;color:var(--ink);font-weight:800;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.c-quick small{color:var(--muted);font-weight:500}
+.c-quick i{font-style:normal;font-size:1.5rem}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+.swipe li{flex:0 0 72%;scroll-snap-align:start;list-style:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.swipe b{display:block;color:var(--ink);margin:10px 0 4px}
+.swipe span{color:var(--muted);font-size:.9rem}
+.swipe em{font-style:normal;width:38px;height:38px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(0,0,0,.25)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:14px;font-weight:700;font-size:.95rem}
+.bar .call{background:var(--mist);color:var(--ink)}
+.bar .wa{background:#e8f9ef;color:#128c48}
+.bar .go{background:var(--red);color:#fff}
+.wrap.narrow{max-width:560px}
+</style></head><body>
+<span class="tag">Design C · Mobile-first</span>
+<header class="c-head"><div class="wrap narrow"><img src="../images/v2/logo-white.webp" alt="Kinshu Edtech"><button class="burger" aria-label="Menu"><span></span></button></div></header>
+<section class="c-hero"><div class="wrap narrow">
+ <span class="kicker">Greater Noida · Study &amp; work abroad</span>
+ <h1>Your future abroad starts with <span>Canada</span></h1>
+ <p class="lead" style="color:#bdbdbd">Free first assessment. A counsellor calls you back within one working day.</p>
+ <img src="../images/v2/hero-students.webp" alt="">
+</div></section>
+<div class="wrap narrow"><div class="c-quick">
+ <a href="#"><i>🎓</i>Study abroad<small>Courses, admission, visa</small></a>
+ <a href="#"><i>💼</i>Work abroad<small>Work permit routes</small></a>
+ <a href="#"><i>🧭</i>Eligibility check<small>2 minutes, free</small></a>
+ <a href="#"><i>📍</i>Visit our office<small>Gaur City Mall</small></a>
+</div></div>
+<section class="section" style="padding-top:44px"><div class="wrap narrow">
+ <span class="kicker">How it works</span><h2 style="font-size:1.7rem">From first call to visa decision</h2>
+ <ul class="swipe"><li><em>1</em><b>Initial consultation</b><span>Profile, goals, budget</span></li><li><em>2</em><b>Document preparation</b><span>Checklist and review</span></li><li><em>3</em><b>Online form</b><span>Accurate application</span></li><li><em>4</em><b>Fees and submission</b><span>Pay and submit</span></li><li><em>5</em><b>Biometrics</b><span>Appointment booked</span></li></ul>
+</div></section>
+<nav class="bar" aria-label="Quick actions"><a class="call" href="#">📞 Call</a><a class="wa" href="#">WhatsApp</a><a class="go" href="#">Free assessment</a></nav>
+</body></html>

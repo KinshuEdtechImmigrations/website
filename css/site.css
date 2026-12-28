@@ -540,3 +540,60 @@ a svg, .dest span svg, .card a svg { width: 16px; height: 16px; flex: none; }
 }
 /* seven menu items: tighter spacing keeps them on one line inside the 1200px header */
 @media (min-width: 1201px) { .nav a, .nav button.dd { padding: 10px 9px; font-size: .92rem; } .nav > ul { gap: 0; } }
+
+/* ---------- alignment review fixes (28 Dec 2026, preview branch) ---------- */
+/* hero: rotating country sits on its own line, so the heading never re-wraps or jumps */
+.hero h1 .rot { display: block; min-width: 0; }
+/* hero badges stay inside the content edge */
+.hero-art .b2 { right: 0; }
+@media (max-width: 640px) {
+  .hero-art { aspect-ratio: 4 / 3; max-width: 100%; }
+  .hero-art .main { inset: 10% 0 0 0; }
+  .hero-art .b1 { left: 12px; bottom: 12px; }
+  .hero-art .b2 { right: 12px; top: 0; }
+  .hero-art .badge { padding: 10px 14px; font-size: .88rem; }
+}
+/* hero and page-hero buttons: equal, full-width buttons on phones */
+@media (max-width: 520px) {
+  .hero .actions .btn, .phero .actions .btn { flex: 1 1 100%; }
+}
+/* destination cards: titles line up even when a subtitle wraps */
+.dest span { min-height: 2.9em; align-items: flex-start; }
+.dest img[src*="canada"] { object-position: 70% 75%; }
+/* 7-step process: titles take the same height, so the grey lines line up */
+@media (min-width: 981px) {
+  .steps b { min-height: 2.6em; display: flex; align-items: flex-start; justify-content: center; }
+}
+/* wizard: an odd last option spans the full row instead of leaving a hole */
+.opts > .opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.wizard .lead { color: var(--muted); }
+/* file inputs look the same on every form */
+.field input[type=file] { padding: 12px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--mist); font: inherit; font-size: .95rem; cursor: pointer; }
+.field input[type=file]::file-selector-button { margin-right: 12px; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--red); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+/* FAQ plus sign centred in its circle */
+.faq summary::after { line-height: 1; padding-bottom: 2px; }
+/* small arrows sit on the text line */
+a svg { vertical-align: middle; }
+/* blog / guide / service cards: "Read guide" always at the bottom, so rows line up */
+.guide-card, .svc-card { display: flex; flex-direction: column; height: 100%; }
+.guide-card > div { display: flex; flex-direction: column; flex: 1; }
+.guide-card .guide-read, .svc-card > span:last-child { margin-top: auto; padding-top: 10px; }
+/* B2B band and the red CTA use the same inner padding, so their text lines up */
+.partner { padding: clamp(34px, 6vw, 60px); }
+/* menu: the parent of the current page shows as active */
+.nav li:has(.menu a[aria-current="page"]) > button.dd { color: #fff; background: rgba(255,255,255,.08); box-shadow: inset 0 -2px 0 var(--red); border-radius: 10px 10px 0 0; }
+/* back-to-top stays visible on dark sections */
+.to-top { border: 1px solid rgba(255,255,255,.28); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+/* phones: floating buttons smaller, and they no longer cover text or the footer */
+@media (max-width: 640px) {
+  .kq-float { left: 12px; bottom: 14px; gap: 10px; }
+  .kq-float a { width: 48px; height: 48px; }
+  .kq-float svg { width: 24px; height: 24px; }
+  .kq-call { display: none !important; }
+  .to-top { right: 16px; bottom: 84px; width: 40px; height: 40px; }
+  .footer .bottom { padding-bottom: 96px; }
+  /* country tabs scroll sideways in one row instead of wrapping into two ragged rows */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 6px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; }
+}

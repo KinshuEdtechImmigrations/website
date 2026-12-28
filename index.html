@@ -47,15 +47,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>
   (function () {
     var el = document.getElementById('intro'), seen = false;
-    try { seen = sessionStorage.getItem('kIntro') === '1'; sessionStorage.setItem('kIntro', '1'); } catch (e) {}
-    var start = Date.now(), min = seen ? 250 : 1600, done = false;
-    if (seen) el.classList.add('fast');
+    try { seen = localStorage.getItem('kIntro') === '1'; localStorage.setItem('kIntro', '1'); } catch (e) {}
+    var start = Date.now(), min = seen ? 0 : 1200, done = false;
+    if (seen) { el.remove(); return; }
     function hide() {
       if (done) return; done = true;
       setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 600); }, Math.max(0, min - (Date.now() - start)));
     }
     el.addEventListener('click', function () { min = 0; hide(); });
-    window.addEventListener('load', hide);
+    document.addEventListener('DOMContentLoaded', hide);
     setTimeout(hide, 3500); // never block the page for long
   })();
 </script>
@@ -169,7 +169,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="faq"><details class="rv"><summary>Is the first assessment really free?</summary><p>Yes. We review your education, experience, budget and goals and suggest the countries, courses or work routes that fit, at no cost and with no obligation.</p></details><details class="rv"><summary>Which countries do you help with?</summary><p>For study: Canada, the USA, the UK, Australia, New Zealand and Europe (Germany, France, Ireland and more). For work visas: Canada, the USA, the UK, Australia, New Zealand and several European countries.</p></details><details class="rv"><summary>Do I need IELTS to study abroad?</summary><p>Most universities ask for an English test such as IELTS, TOEFL, PTE or Duolingo. Some accept other proof of English. We will tell you which tests and scores your shortlisted universities accept.</p></details><details class="rv"><summary>Can you help me find a job abroad?</summary><p>We guide you on the work visa routes you are eligible for, the documents you need and the application itself. Many routes need a job offer first; we will explain which ones do not.</p></details><details class="rv"><summary>How long does the process take?</summary><p>It depends on the country, the intake and the visa type. Plan to start 6 to 12 months before a study intake. We give you a timeline for your case at the assessment.</p></details><details class="rv"><summary>Where is your office?</summary><p>Office No. 9132, 9th Floor, Gaur City Mall, Gaur City 1, Sector 4, Greater Noida. Open Monday to Saturday, 10 AM to 7 PM. Call or WhatsApp before visiting so a counsellor is free for you.</p></details></div>
   <p class="center rv" style="margin-top:18px"><a href="faq.html"><b>See all questions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></p>
 </div></section>
-<section class="section mist" id="b2b-partners"><div class="wrap"><div class="partner rv">
+<section class="section" id="b2b-partners" style="padding-bottom:28px"><div class="wrap"><div class="partner rv">
   <div><span class="kicker">For agents and institutes</span><h2>Become a Kinshu B2B partner</h2>
   <p>Education agents, IELTS/PTE centres and consultants can refer students and work visa candidates to Kinshu, track every case live and see their commission in one dashboard.</p></div>
   <div class="partner-btns"><a class="btn btn-red" href="https://kinshu-crm.vercel.app/partner?mode=signup" target="_blank" rel="noopener">Become a partner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://kinshu-crm.vercel.app/partner" target="_blank" rel="noopener">Partner login</a></div>

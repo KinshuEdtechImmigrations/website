@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Design B: Destination finder | Kinshu preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.tag{position:fixed;top:10px;right:10px;z-index:99;background:var(--red);color:#fff;font:700 12px var(--font);padding:6px 12px;border-radius:99px}
+.b-hero{position:relative;background:#141414 url(../images/v2/europe-map.webp) center/cover;isolation:isolate;color:#ddd}
+.b-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.88),rgba(20,20,20,.97));z-index:-1}
+.b-hero .wrap{padding:clamp(56px,8vw,110px) 0 70px;text-align:center}
+.b-hero h1{color:#fff;max-width:20ch;margin-inline:auto}
+.b-hero .lead{color:#bdbdbd;margin:0 auto 34px}
+.finder{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;background:#fff;border-radius:20px;padding:10px;max-width:760px;margin:0 auto;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.finder label{display:block;text-align:left;padding:8px 14px;border-radius:14px;background:var(--mist)}
+.finder small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.finder select{border:0;background:none;font:700 1.05rem var(--font);color:var(--ink);width:100%;padding:2px 0;outline:none}
+.finder .btn{min-height:62px;border-radius:14px}
+.chips-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips-row a{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:#eee;font-weight:600;font-size:.92rem}
+.chips-row img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.eu{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.eu a{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.eu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.eu a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8));z-index:-1}
+.eu a:hover img{transform:scale(1.07)}
+.eu b{padding:12px 14px;font-size:1rem}
+.split-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:30px}
+.split-tabs span{padding:10px 20px;border-radius:99px;border:1px solid var(--line);font-weight:700}
+.split-tabs .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.finder{grid-template-columns:1fr}.eu{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.eu{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<span class="tag">Design B · Destination finder</span>
+<section class="b-hero"><div class="wrap">
+ <span class="kicker">Kinshu Edtech · Greater Noida</span>
+ <h1>Where do you want to study or work?</h1>
+ <p class="lead">Pick your goal and country. We show the route, costs and documents, and a counsellor calls you back within one working day.</p>
+ <form class="finder" onsubmit="return false"><label><small>I want to</small><select><option>Study abroad</option><option>Work abroad</option><option>Visit / tourist visa</option></select></label>
+ <label><small>In</small><select><option>Canada</option><option>Germany</option><option>United Kingdom</option><option>Australia</option><option>Netherlands</option><option>Poland</option></select></label>
+ <button class="btn btn-red" type="button">Check my route</button></form>
+ <div class="chips-row"><a href="#"><img src="../images/v2/canada.webp" alt="">Canada</a><a href="#"><img src="../images/v2/uk.webp" alt="">UK</a><a href="#"><img src="../images/v2/usa.webp" alt="">USA</a><a href="#"><img src="../images/v2/australia.webp" alt="">Australia</a><a href="#"><img src="../images/v2/work-germany.webp" alt="">Germany</a><a href="#"><img src="../images/v2/work-netherlands.webp" alt="">Netherlands</a></div>
+</div></section>
+<section class="section"><div class="wrap">
+ <div class="head center"><span class="kicker">Work in Europe</span><h2>Choose your work destination</h2><p class="lead">Each country page shows the work permit steps, documents and timeline from India.</p></div>
+ <div class="split-tabs"><span>Study</span><span class="on">Work</span></div>
+ <div class="eu">
+ <a href="#"><img src="../images/v2/work-germany.webp" alt=""><b>Germany</b></a><a href="#"><img src="../images/v2/work-netherlands.webp" alt=""><b>Netherlands</b></a><a href="#"><img src="../images/v2/work-poland.webp" alt=""><b>Poland</b></a><a href="#"><img src="../images/v2/work-portugal.webp" alt=""><b>Portugal</b></a><a href="#"><img src="../images/v2/work-italy.webp" alt=""><b>Italy</b></a><a href="#"><img src="../images/v2/work-croatia.webp" alt=""><b>Croatia</b></a>
+ <a href="#"><img src="../images/v2/work-czech-republic.webp" alt=""><b>Czech Republic</b></a><a href="#"><img src="../images/v2/work-romania.webp" alt=""><b>Romania</b></a><a href="#"><img src="../images/v2/work-hungary.webp" alt=""><b>Hungary</b></a><a href="#"><img src="../images/v2/work-norway.webp" alt=""><b>Norway</b></a><a href="#"><img src="../images/v2/work-luxembourg.webp" alt=""><b>Luxembourg</b></a><a href="#"><img src="../images/v2/work-serbia.webp" alt=""><b>Serbia</b></a>
+ </div>
+</div></section>
+</body></html>
