@@ -357,6 +357,17 @@ function kqFind(f) {
   bar.className = 'mbar'; bar.setAttribute('aria-label', 'Quick actions');
   bar.innerHTML = '<a class="mb-call" href="tel:+918595723480">Call</a><a class="mb-wa" href="https://wa.me/918595723480" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="contact.html#assessment">Free assessment</a>';
   document.body.appendChild(bar);
+  /* lift the chat assistant bubble above the bar on phones */
+  var tries = 0, lift = setInterval(function () {
+    var b = document.querySelector('button[aria-label="Open chat"]');
+    if (b) {
+      var el = b;
+      while (el && el !== document.body && getComputedStyle(el).position !== 'fixed') el = el.parentElement;
+      if (el && el !== document.body) el.classList.add('kq-chat-lift');
+      clearInterval(lift);
+    }
+    if (++tries > 40) clearInterval(lift);
+  }, 250);
   /* blog filters */
   var fb = document.querySelectorAll('.filters button');
   if (fb.length) {

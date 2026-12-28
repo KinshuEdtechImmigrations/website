@@ -675,3 +675,4 @@ a svg { vertical-align: middle; }
   .opts:has(> .opt:nth-child(3):last-child) { grid-template-columns: minmax(0,1fr); }
   .opts:has(> .opt:nth-child(3):last-child) label { flex-direction: row; align-items: center; }
 }
+@media (max-width: 640px) { .kq-chat-lift { bottom: 84px !important; } .to-top { bottom: 150px; } }
