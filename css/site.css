@@ -1019,3 +1019,4 @@ html[data-theme="light"] .key-facts { border-color: rgba(255,255,255,.9); border
   html[data-theme="light"] .nav .menu-social span { color: #a1a1aa !important; }
   html[data-theme="light"] .nav .menu-social .social a { color: #e8e8e8 !important; background: rgba(255,255,255,.08) !important; }
 }
+@media (min-width: 1201px) { html[data-theme="light"] .nav .menu.menu { border-color: rgba(255,255,255,.08) !important; } }
