@@ -417,3 +417,112 @@ function kqFind(f) {
   var burger = wrap.querySelector('.burger');
   wrap.insertBefore(btn, burger || null);
 })();
+
+/* eligibility checker: one question at a time, with a progress bar */
+(function () {
+  var quiz = document.getElementById('ec');
+  if (!quiz) return;
+  var all = function () { return Array.prototype.slice.call(quiz.querySelectorAll('.ec-q')); };
+  var steps = function () { return all().filter(function (f) { return !f.hidden; }); };
+  var submit = quiz.querySelector('button[type=submit]');
+  var msg = quiz.querySelector('.ec-msg');
+  var first = all()[0];
+  if (!submit || !first) return;
+  var bar = document.createElement('div');
+  bar.className = 'ec-progress';
+  bar.innerHTML = '<small></small><div class="ec-track"><span></span></div>';
+  first.parentNode.insertBefore(bar, first);
+  var back = document.createElement('button');
+  back.type = 'button'; back.className = 'btn btn-ghost-dark ec-back'; back.textContent = '← Back';
+  var next = document.createElement('button');
+  next.type = 'button'; next.className = 'btn btn-red ec-next'; next.textContent = 'Next →';
+  var navWrap = document.createElement('div');
+  navWrap.className = 'ec-nav';
+  submit.parentNode.insertBefore(navWrap, submit);
+  navWrap.appendChild(back); navWrap.appendChild(next); navWrap.appendChild(submit);
+  var cur = 0;
+  function answered(f) { return !!f.querySelector('input:checked'); }
+  function show() {
+    var s = steps();
+    if (cur > s.length - 1) cur = s.length - 1;
+    if (cur < 0) cur = 0;
+    all().forEach(function (f) { f.classList.add('ec-off'); });
+    s[cur].classList.remove('ec-off');
+    bar.querySelector('small').textContent = 'Question ' + (cur + 1) + ' of ' + s.length;
+    bar.querySelector('span').style.width = ((cur + 1) / s.length * 100) + '%';
+    back.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    var last = cur === s.length - 1;
+    next.hidden = last; submit.hidden = !last;
+    if (msg) msg.textContent = '';
+  }
+  quiz.classList.add('ec-steps');
+  quiz.addEventListener('change', function (e) {
+    if (e.target.type !== 'radio') return;
+    setTimeout(function () { if (cur < steps().length - 1) { cur++; show(); } }, 280);
+  });
+  next.addEventListener('click', function () {
+    if (!answered(steps()[cur])) { if (msg) msg.textContent = 'Please pick an answer to go on.'; return; }
+    cur++; show();
+  });
+  back.addEventListener('click', function () { cur--; show(); });
+  var again = document.querySelector('#ec-result .ec-again');
+  if (again) again.addEventListener('click', function () { cur = 0; show(); });
+  show();
+})();
+
+/* guides: "In short" box from the page summary, and an "On this page" contents list */
+(function () {
+  var body = document.querySelector('.guide-body');
+  var wrap = document.querySelector('.wrap.guide');
+  if (!body || !wrap) return;
+  var meta = document.querySelector('meta[name="description"]');
+  var text = meta ? meta.getAttribute('content') : '';
+  var colon = text.indexOf(':');
+  if (colon > 0) {
+    var items = [], depth = 0, buf = '', rest = text.slice(colon + 1);
+    for (var i = 0; i < rest.length; i++) {
+      var ch = rest[i];
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && rest[i + 1] === ' ' && depth === 0) { items.push(buf); buf = ''; i++; continue; }
+      buf += ch;
+    }
+    items.push(buf);
+    items = items.map(function (t) { return t.replace(/\.$/, '').trim(); }).filter(Boolean);
+    if (items.length >= 2) {
+      var box = document.createElement('aside');
+      box.className = 'key-facts';
+      var h = document.createElement('b'); h.textContent = 'In short';
+      var ul = document.createElement('ul');
+      items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t.charAt(0).toUpperCase() + t.slice(1); ul.appendChild(li); });
+      box.appendChild(h); box.appendChild(ul);
+      body.parentNode.insertBefore(box, body);
+    }
+  }
+  var heads = Array.prototype.slice.call(body.querySelectorAll('h2'));
+  if (heads.length < 3) return;
+  var toc = document.createElement('nav');
+  toc.className = 'toc';
+  toc.setAttribute('aria-label', 'On this page');
+  var title = document.createElement('b'); title.textContent = 'On this page';
+  var list = document.createElement('ol');
+  heads.forEach(function (h2, n) {
+    if (!h2.id) h2.id = 'sec-' + (n + 1);
+    var a = document.createElement('a'); a.href = '#' + h2.id; a.textContent = h2.textContent;
+    var li = document.createElement('li'); li.appendChild(a); list.appendChild(li);
+  });
+  toc.appendChild(title); toc.appendChild(list);
+  wrap.classList.add('has-toc');
+  wrap.insertBefore(toc, wrap.firstChild);
+  if ('IntersectionObserver' in window) {
+    var links = toc.querySelectorAll('a');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var k = heads.indexOf(en.target);
+        for (var j = 0; j < links.length; j++) links[j].classList.toggle('on', j === k);
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    heads.forEach(function (h2) { io.observe(h2); });
+  }
+})();
