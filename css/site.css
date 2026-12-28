@@ -986,3 +986,21 @@ html[data-theme="light"] .key-facts { border-color: rgba(255,255,255,.9); border
 .ec-track span { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ff6a52, var(--red)); transition: width .35s ease; }
 .ec-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
 .ec-nav .btn[hidden] { display: none; }
+
+/* ===== calmer CTA band: dark card with a red glow instead of a full red block ===== */
+.cta, html[data-theme="light"] .cta {
+  background:
+    radial-gradient(600px 260px at 100% 0%, rgba(255,59,31,.28), transparent 70%),
+    radial-gradient(420px 220px at 0% 100%, rgba(255,59,31,.12), transparent 70%),
+    linear-gradient(135deg, #1b1b1f 0%, #121214 100%) !important;
+  color: #c9c9cf !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-left: 4px solid var(--red) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35) !important;
+}
+.cta h2, html[data-theme="light"] .cta h2 { color: #fff !important; }
+.cta p, html[data-theme="light"] .cta p { color: #c9c9cf !important; }
+.cta::after { background: rgba(255,59,31,.08) !important; border-color: rgba(255,59,31,.22) !important; }
+.cta .btn-white { background: var(--red) !important; color: #fff !important; box-shadow: 0 10px 24px rgba(255,59,31,.35) !important; }
+.cta .btn-white:hover { background: #e0300f !important; color: #fff !important; }
+.cta .btn-line, .cta .btn-ghost, .cta a.btn:not(.btn-white) { border-color: rgba(255,255,255,.35) !important; color: #fff !important; background: transparent !important; }
