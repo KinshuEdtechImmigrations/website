@@ -24,7 +24,7 @@ const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859
 const RESEND_KEY = process.env.RESEND_API_KEY || '';
 const MAIL_FROM = process.env.MAIL_FROM || 'Kinshu Edtech <no-reply@kinshuedtech.com>';
 const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || 'info@kinshuedtech.com';
-const ALERT_TO = (process.env.ALERT_TO || 'kinshuedtech@gmail.com').split(',').map((v) => v.trim()).filter(Boolean);
+const ALERT_TO = (process.env.ALERT_TO || 'leads@kinshuedtech.com').split(',').map((v) => v.trim()).filter(Boolean);
 // Job applications from careers.html; defaults to the same inbox as enquiry alerts.
 const CAREERS_TO = process.env.CAREERS_TO ? process.env.CAREERS_TO.split(',').map((v) => v.trim()).filter(Boolean) : ALERT_TO;
 
