@@ -1053,3 +1053,29 @@ html[data-theme] .faq details[open] summary::after { background: var(--red) !imp
 html[data-theme="light"] :is(.hero, .phero, .section.dark) :is(.field input, .field select, .field textarea, .field input[type=file]) { background: #151518 !important; color: #f4f4f5 !important; }
 html[data-theme="light"] :is(.hero, .phero, .section.dark) .field select option { background: #18181b; color: #f4f4f5; }
 html[data-theme="light"] :is(.hero, .phero, .section.dark) .field :is(input, textarea)::placeholder { color: #8a8a93; }
+
+/* ---------- About: two process journeys (29 Dec 2026) ---------- */
+.jnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+.jnav a { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); background: var(--pm-surface, #fff); box-shadow: var(--pm-shadow, none); color: var(--ink); font-weight: 700; }
+.jnav a small { font-weight: 600; color: var(--red); }
+.jnav a:hover { border-color: var(--red); color: var(--ink); }
+.jsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: none; }
+.jsteps li { display: flex; flex-direction: column; padding: 24px; }
+.jsteps .jtop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.jsteps .icon { margin: 0; width: 48px; height: 48px; border-radius: 14px; }
+.jsteps .icon svg { width: 24px; height: 24px; }
+.jnum { font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--red); opacity: .9; letter-spacing: -.03em; }
+.jsteps h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.jsteps p { font-size: .95rem; margin: 0; color: var(--muted); }
+.jnote { margin-top: 22px; padding: 18px 22px; border-left: 4px solid var(--red); border-radius: 12px; background: var(--sky, #fff0ed); color: var(--text); font-size: .98rem; } .jnote b { color: var(--ink); }
+.jcta { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border-radius: var(--radius); background: var(--pm-surface, #212121); box-shadow: var(--pm-shadow, none); border: 1px solid rgba(255,255,255,.05); color: var(--text); }
+.jcta p { margin: 0; } .jcta b { color: var(--ink); display: block; font-size: 1.1rem; margin-bottom: 2px; }
+.jinfo .card h3 { font-size: 1.1rem; }
+.jinfo .card p { font-size: .96rem; margin: 0; }
+@media (max-width: 1100px) { .jsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .jsteps { grid-template-columns: 1fr; gap: 12px; }
+  .jsteps li { padding: 18px 18px 18px 20px; }
+  .jnav a { width: 100%; justify-content: space-between; }
+  .jcta { padding: 20px; } .jcta .btn { width: 100%; justify-content: center; }
+}
