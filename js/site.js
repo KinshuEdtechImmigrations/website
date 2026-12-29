@@ -339,3 +339,190 @@
     });
   });
 })();
+
+/* ---------- redesign v2 (test site only) ---------- */
+function kqFind(f) {
+  var g = f.goal.value, c = f.country.value;
+  var map = {
+    study: { canada: 'canada.html', uk: 'uk.html', usa: 'usa.html', australia: 'australia.html', germany: 'germany.html', europe: 'student-visa.html#destinations' },
+    work: { germany: 'guide-work-in-germany-from-india.html', europe: 'guide-europe-jobs-from-india-2027.html', canada: 'work-visa.html', uk: 'work-visa.html', usa: 'work-visa.html', australia: 'work-visa.html' },
+    visit: { europe: 'schengen-visa.html', germany: 'schengen-visa.html' }
+  };
+  location.href = (map[g] && map[g][c]) || (g === 'visit' ? 'tourist-visa.html' : 'contact.html#assessment');
+  return false;
+}
+(function () {
+  /* mobile quick-action bar */
+  var bar = document.createElement('nav');
+  bar.className = 'mbar'; bar.setAttribute('aria-label', 'Quick actions');
+  bar.innerHTML = '<a class="mb-call" href="tel:+918595723480">Call</a><a class="mb-wa" href="https://wa.me/918595723480" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="contact.html#assessment">Free assessment</a>';
+  document.body.appendChild(bar);
+  /* lift the chat assistant bubble (open shadow root) above the bar on phones */
+  var tries = 0, lift = setInterval(function () {
+    var host = document.getElementById('kinshu-chatbot');
+    if (host && host.shadowRoot) {
+      var st = document.createElement('style');
+      st.textContent = '@media (max-width: 640px) { .fab { bottom: 84px !important; } }';
+      host.shadowRoot.appendChild(st);
+      clearInterval(lift);
+    }
+    if (++tries > 60) clearInterval(lift);
+  }, 250);
+  /* blog filters */
+  var fb = document.querySelectorAll('.filters button');
+  if (fb.length) {
+    var cards = document.querySelectorAll('.guide-card');
+    fb.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-f');
+        fb.forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        cards.forEach(function (card) {
+          var k = (card.querySelector('.kicker') || {}).textContent || '';
+          var work = !!card.closest('#europe-countries') || k.trim() === 'Europe';
+          var show = f === 'all' || (f === 'work' ? work : f === 'study' ? !work : k.trim() === f);
+          card.style.display = show ? '' : 'none';
+          if (show) card.classList.add('in');
+        });
+        document.querySelectorAll('main section').forEach(function (sec) {
+          var cs = sec.querySelectorAll('.guide-card');
+          if (cs.length) sec.style.display = Array.prototype.some.call(cs, function (c) { return c.style.display !== 'none'; }) ? '' : 'none';
+        });
+      });
+    });
+  }
+})();
+
+/* light / dark switch next to Free Assessment */
+(function () {
+  var wrap = document.querySelector('.header .wrap');
+  if (!wrap) return;
+  var root = document.documentElement;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-toggle';
+  btn.innerHTML = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+    '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function label() {
+    var light = root.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.title = light ? 'Dark theme' : 'Light theme';
+  }
+  label();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('kq-theme', next); } catch (e) { /* private mode: the switch still works for this page */ }
+    label();
+  });
+  var burger = wrap.querySelector('.burger');
+  wrap.insertBefore(btn, burger || null);
+})();
+
+/* eligibility checker: one question at a time, with a progress bar */
+(function () {
+  var quiz = document.getElementById('ec');
+  if (!quiz) return;
+  var all = function () { return Array.prototype.slice.call(quiz.querySelectorAll('.ec-q')); };
+  var steps = function () { return all().filter(function (f) { return !f.hidden; }); };
+  var submit = quiz.querySelector('button[type=submit]');
+  var msg = quiz.querySelector('.ec-msg');
+  var first = all()[0];
+  if (!submit || !first) return;
+  var bar = document.createElement('div');
+  bar.className = 'ec-progress';
+  bar.innerHTML = '<small></small><div class="ec-track"><span></span></div>';
+  first.parentNode.insertBefore(bar, first);
+  var back = document.createElement('button');
+  back.type = 'button'; back.className = 'btn btn-ghost-dark ec-back'; back.textContent = '← Back';
+  var next = document.createElement('button');
+  next.type = 'button'; next.className = 'btn btn-red ec-next'; next.textContent = 'Next →';
+  var navWrap = document.createElement('div');
+  navWrap.className = 'ec-nav';
+  submit.parentNode.insertBefore(navWrap, submit);
+  navWrap.appendChild(back); navWrap.appendChild(next); navWrap.appendChild(submit);
+  var cur = 0;
+  function answered(f) { return !!f.querySelector('input:checked'); }
+  function show() {
+    var s = steps();
+    if (cur > s.length - 1) cur = s.length - 1;
+    if (cur < 0) cur = 0;
+    all().forEach(function (f) { f.classList.add('ec-off'); });
+    s[cur].classList.remove('ec-off');
+    bar.querySelector('small').textContent = 'Question ' + (cur + 1) + ' of ' + s.length;
+    bar.querySelector('span').style.width = ((cur + 1) / s.length * 100) + '%';
+    back.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    var last = cur === s.length - 1;
+    next.hidden = last; submit.hidden = !last;
+    if (msg) msg.textContent = '';
+  }
+  quiz.classList.add('ec-steps');
+  quiz.addEventListener('change', function (e) {
+    if (e.target.type !== 'radio') return;
+    setTimeout(function () { if (cur < steps().length - 1) { cur++; show(); } }, 280);
+  });
+  next.addEventListener('click', function () {
+    if (!answered(steps()[cur])) { if (msg) msg.textContent = 'Please pick an answer to go on.'; return; }
+    cur++; show();
+  });
+  back.addEventListener('click', function () { cur--; show(); });
+  var again = document.querySelector('#ec-result .ec-again');
+  if (again) again.addEventListener('click', function () { cur = 0; show(); });
+  show();
+})();
+
+/* guides: "In short" box from the page summary, and an "On this page" contents list */
+(function () {
+  var body = document.querySelector('.guide-body');
+  var wrap = document.querySelector('.wrap.guide');
+  if (!body || !wrap) return;
+  var meta = document.querySelector('meta[name="description"]');
+  var text = meta ? meta.getAttribute('content') : '';
+  var colon = text.indexOf(':');
+  if (colon > 0) {
+    var items = [], depth = 0, buf = '', rest = text.slice(colon + 1);
+    for (var i = 0; i < rest.length; i++) {
+      var ch = rest[i];
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && rest[i + 1] === ' ' && depth === 0) { items.push(buf); buf = ''; i++; continue; }
+      buf += ch;
+    }
+    items.push(buf);
+    items = items.map(function (t) { return t.replace(/\.$/, '').trim(); }).filter(Boolean);
+    if (items.length >= 2) {
+      var box = document.createElement('aside');
+      box.className = 'key-facts';
+      var h = document.createElement('b'); h.textContent = 'In short';
+      var ul = document.createElement('ul');
+      items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t.charAt(0).toUpperCase() + t.slice(1); ul.appendChild(li); });
+      box.appendChild(h); box.appendChild(ul);
+      body.parentNode.insertBefore(box, body);
+    }
+  }
+  var heads = Array.prototype.slice.call(body.querySelectorAll('h2'));
+  if (heads.length < 3) return;
+  var toc = document.createElement('nav');
+  toc.className = 'toc';
+  toc.setAttribute('aria-label', 'On this page');
+  var title = document.createElement('b'); title.textContent = 'On this page';
+  var list = document.createElement('ol');
+  heads.forEach(function (h2, n) {
+    if (!h2.id) h2.id = 'sec-' + (n + 1);
+    var a = document.createElement('a'); a.href = '#' + h2.id; a.textContent = h2.textContent;
+    var li = document.createElement('li'); li.appendChild(a); list.appendChild(li);
+  });
+  toc.appendChild(title); toc.appendChild(list);
+  wrap.classList.add('has-toc');
+  wrap.insertBefore(toc, wrap.firstChild);
+  if ('IntersectionObserver' in window) {
+    var links = toc.querySelectorAll('a');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var k = heads.indexOf(en.target);
+        for (var j = 0; j < links.length; j++) links[j].classList.toggle('on', j === k);
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    heads.forEach(function (h2) { io.observe(h2); });
+  }
+})();
