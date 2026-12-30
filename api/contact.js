@@ -23,7 +23,7 @@ const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859
 // A failed email never fails the form: the lead or signup is already saved in the CRM.
 const RESEND_KEY = process.env.RESEND_API_KEY || '';
 const MAIL_FROM = process.env.MAIL_FROM || 'Kinshu Edtech <no-reply@kinshuedtech.com>';
-const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || 'info@kinshuedtech.com';
+const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || 'contact@kinshuedtech.com';
 const ALERT_TO = (process.env.ALERT_TO || 'leads@kinshuedtech.com').split(',').map((v) => v.trim()).filter(Boolean);
 // Job applications from careers.html; defaults to the same inbox as enquiry alerts.
 const CAREERS_TO = process.env.CAREERS_TO ? process.env.CAREERS_TO.split(',').map((v) => v.trim()).filter(Boolean) : ALERT_TO;
@@ -31,7 +31,7 @@ const CAREERS_TO = process.env.CAREERS_TO ? process.env.CAREERS_TO.split(',').ma
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function mailLayout(title, bodyHtml) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#212121">
+  return `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;color:#212121">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden">
 <tr><td style="background:#212121;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:bold">Kinshu <span style="color:#ff3115">Edtech</span></td></tr>
@@ -39,7 +39,7 @@ function mailLayout(title, bodyHtml) {
 <h1 style="margin:0 0 14px;font-size:20px;color:#212121">${escHtml(title)}</h1>
 ${bodyHtml}
 </td></tr>
-<tr><td style="padding:18px 28px;background:#fafafa;color:#777777;font-size:12px;line-height:1.5">Kinshu Edtech Pvt. Ltd. &middot; Office No. 9132, 9th Floor, Gaur City Mall, Greater Noida, U.P. 201318<br>+91-859-572-3480 &middot; info@kinshuedtech.com</td></tr>
+<tr><td style="padding:18px 28px;background:#fafafa;color:#777777;font-size:12px;line-height:1.5">Kinshu Edtech Pvt. Ltd. &middot; Office No. 9132, 9th Floor, Gaur City Mall, Greater Noida, U.P. 201318<br>contact@kinshuedtech.com</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -257,14 +257,7 @@ export async function POST(request) {
     ['Message', data.message], ['Page', data.page], ['UTM source', data.utm_source], ['UTM campaign', data.utm_campaign],
   ].filter(([, v]) => v);
   await sendAll([
-    {
-      to: [email],
-      subject: 'We have received your enquiry - Kinshu Edtech',
-      html: mailLayout(`Thank you, ${first}!`, `<p>We have received your request for a free assessment${data.interest ? ` (<b>${escHtml(data.interest)}</b>${data.country ? `, ${escHtml(data.country)}` : ''})` : ''}.</p>
-<p>A counsellor will call you on <b>${escHtml(data.phone)}</b>, usually within one working day.</p>
-<p>Need us sooner? Call or WhatsApp <a href="https://wa.me/918595723480" style="color:#ff3115;font-weight:bold">+91-859-572-3480</a>, or simply reply to this email.</p>`),
-      text: `Thank you, ${first}! We have received your request for a free assessment. A counsellor will call you on ${data.phone}, usually within one working day. Need us sooner? Call or WhatsApp +91-859-572-3480.`,
-    },
+    // The lead's own confirmation now comes from the CRM (study / work / general welcome email).
     {
       to: ALERT_TO,
       subject: `New enquiry: ${data.name} - ${data.interest}${data.country ? ' - ' + data.country : ''}`,

@@ -23,7 +23,7 @@ $CRM_URL    = 'https://xrrntzztteecprqaudlu.supabase.co';
 $CRM_KEY    = cfg('CRM_PUBLISHABLE_KEY', 'sb_publishable_9-11BAGAUJEsC-snMXFs3w_S74HWti6');
 $RESEND_KEY = cfg('RESEND_API_KEY', '');
 $MAIL_FROM  = cfg('MAIL_FROM', 'Kinshu Edtech <no-reply@kinshuedtech.com>');
-$MAIL_REPLY = cfg('MAIL_REPLY_TO', 'info@kinshuedtech.com');
+$MAIL_REPLY = cfg('MAIL_REPLY_TO', 'contact@kinshuedtech.com');
 $ALERT_TO   = array_values(array_filter(array_map('trim', explode(',', cfg('ALERT_TO', 'leads@kinshuedtech.com')))));
 $SITE_URL   = rtrim(cfg('SITE_URL', 'https://kinshuedtech.com'), '/');
 $CRM_APP    = 'https://kinshu-crm.vercel.app';
@@ -88,7 +88,7 @@ function crm_rpc($name, $params) {
 }
 
 function mail_layout($title, $body_html) {
-    return '<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#212121">
+    return '<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:&#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif;color:#212121">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden">
 <tr><td style="background:#212121;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:bold">Kinshu <span style="color:#ff3115">Edtech</span></td></tr>
@@ -96,7 +96,7 @@ function mail_layout($title, $body_html) {
 <h1 style="margin:0 0 14px;font-size:20px;color:#212121">' . esc($title) . '</h1>
 ' . $body_html . '
 </td></tr>
-<tr><td style="padding:18px 28px;background:#fafafa;color:#777777;font-size:12px;line-height:1.5">Kinshu Edtech Pvt. Ltd. &middot; Office No. 9132, 9th Floor, Gaur City Mall, Greater Noida, U.P. 201318<br>+91-859-572-3480 &middot; info@kinshuedtech.com</td></tr>
+<tr><td style="padding:18px 28px;background:#fafafa;color:#777777;font-size:12px;line-height:1.5">Kinshu Edtech Pvt. Ltd. &middot; Office No. 9132, 9th Floor, Gaur City Mall, Greater Noida, U.P. 201318<br>contact@kinshuedtech.com</td></tr>
 </table></td></tr></table></body></html>';
 }
 
@@ -284,13 +284,7 @@ $rows = array_filter([
     'Message' => $d['message'], 'Page' => $page, 'UTM source' => $utm_source, 'UTM campaign' => $utm_campaign,
 ], function ($v) { return $v !== ''; });
 
-$what = '';
-if ($d['interest'] !== '') $what = ' (<b>' . esc($d['interest']) . '</b>' . ($d['country'] !== '' ? ', ' . esc($d['country']) : '') . ')';
-send_mail([$email], 'We have received your enquiry - Kinshu Edtech',
-    mail_layout("Thank you, $first!", '<p>We have received your request for a free assessment' . $what . '.</p>
-<p>A counsellor will call you on <b>' . esc($d['phone']) . '</b>, usually within one working day.</p>
-<p>Need us sooner? Call or WhatsApp <a href="https://wa.me/918595723480" style="color:#ff3115;font-weight:bold">+91-859-572-3480</a>, or simply reply to this email.</p>'),
-    "Thank you, $first! We have received your request for a free assessment. A counsellor will call you on {$d['phone']}, usually within one working day. Need us sooner? Call or WhatsApp +91-859-572-3480.");
+// The lead's own confirmation now comes from the CRM (study / work / general welcome email).
 
 $table = '';
 foreach ($rows as $k => $v) {
