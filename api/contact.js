@@ -88,7 +88,8 @@ export async function POST(request) {
   const rawType = field(form, 'form_type', 20);
   const type = rawType === 'newsletter' || rawType === 'career' ? rawType : 'enquiry';
   const email = oneLine(field(form, 'email', 150));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  // Email is optional on enquiries (short ad landing forms ask only name, phone and city).
+  if ((type !== 'enquiry' || email !== '') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return respond(request, false, 'Please enter a valid email address.', 422);
   }
 
@@ -186,6 +187,7 @@ export async function POST(request) {
     country: oneLine(field(form, 'country', 50)),
     qualification: oneLine(field(form, 'qualification', 50)),
     message: field(form, 'message', 2000),
+    city: oneLine(field(form, 'city', 60)),
     page: oneLine(field(form, 'page', 50)),
     utm_source: oneLine(field(form, 'utm_source', 60)),
     utm_campaign: oneLine(field(form, 'utm_campaign', 60)),
@@ -196,6 +198,8 @@ export async function POST(request) {
   if (!/^[0-9+\-\s()]{8,20}$/.test(data.phone)) {
     return respond(request, false, 'Please enter a valid phone number.', 422);
   }
+  // City (from short landing forms) goes into the lead's message so counsellors see it.
+  if (data.city) data.message = `City: ${data.city}` + (data.message ? `\n${data.message}` : '');
 
   // Optional resume, only for Work Visa enquiries.
   let resumePath = null, resumeName = null;

@@ -144,7 +144,8 @@ if (field('website') !== '') respond(true, 'Thank you!');
 $raw_type = field('form_type', 20);
 $type  = in_array($raw_type, ['newsletter', 'career'], true) ? $raw_type : 'enquiry';
 $email = one_line(field('email', 150));
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Please enter a valid email address.', 422);
+// Email is optional on enquiries (short ad landing forms ask only name, phone and city).
+if (($type !== 'enquiry' || $email !== '') && !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Please enter a valid email address.', 422);
 
 /* ---------------- Job application (careers.html): emailed with the CV attached, not a CRM lead ---------------- */
 if ($type === 'career') {
@@ -227,6 +228,9 @@ $d = [
 ];
 if ($d['name'] === '' || $d['interest'] === '') respond(false, 'Please fill in your name and what you are interested in.', 422);
 if (!preg_match('/^[0-9+\-\s()]{8,20}$/', $d['phone'])) respond(false, 'Please enter a valid phone number.', 422);
+// City (from short landing forms) goes into the lead's message so counsellors see it.
+$city = one_line(field('city', 60));
+if ($city !== '') $d['message'] = 'City: ' . $city . ($d['message'] !== '' ? "\n" . $d['message'] : '');
 
 // Optional resume, only for Work Visa enquiries.
 $resume_path = null;
