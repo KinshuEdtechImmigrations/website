@@ -1094,16 +1094,15 @@ html[data-theme="light"] :is(.hero, .phero, .section.dark) .field :is(input, tex
 .ab-more svg { width: 16px; height: 16px; }
 .ab-flow { row-gap: 30px; column-gap: 30px; }
 .ab-flow li { position: relative; overflow: visible; }
-.ab-step { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .ab-flow li::after { content: ""; position: absolute; width: 12px; height: 12px; border-top: 3px solid var(--red); border-right: 3px solid var(--red); pointer-events: none; }
 @media (min-width: 1101px) {
   .ab-flow li::after { top: 50%; right: -21px; transform: translateY(-50%) rotate(45deg); }
-  .ab-flow li:nth-child(4n)::after { top: auto; right: 50%; bottom: -22px; transform: translateX(50%) rotate(135deg); }
+  .ab-flow li:nth-child(4n)::after { display: none; }
   .ab-flow li:last-child::after { display: none; }
 }
 @media (min-width: 641px) and (max-width: 1100px) {
   .ab-flow li:nth-child(odd)::after { top: 50%; right: -21px; transform: translateY(-50%) rotate(45deg); }
-  .ab-flow li:nth-child(even)::after { right: 50%; bottom: -22px; transform: translateX(50%) rotate(135deg); }
+  .ab-flow li:nth-child(even)::after { display: none; }
   .ab-flow li:last-child::after { display: none; }
 }
 @media (max-width: 640px) {
