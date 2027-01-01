@@ -355,7 +355,10 @@ function kqFind(f) {
   /* mobile quick-action bar */
   var bar = document.createElement('nav');
   bar.className = 'mbar'; bar.setAttribute('aria-label', 'Quick actions');
-  bar.innerHTML = '<a class="mb-call" href="tel:+918595723480">Call</a><a class="mb-wa" href="https://wa.me/918595723480" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="contact.html#assessment">Free assessment</a>';
+  /* ad landing pages: keep visitors on the page's own short form, and use the page's call number if it sets one */
+  var lpForm = document.querySelector('form.lp-form') && document.getElementById('assessment');
+  var callNo = (document.body.getAttribute('data-call') || '+918595723480').replace(/[^0-9+]/g, '');
+  bar.innerHTML = '<a class="mb-call" href="tel:' + callNo + '">Call</a><a class="mb-wa" href="https://wa.me/918595723480" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="' + (lpForm ? '#assessment' : 'contact.html#assessment') + '">' + (lpForm ? 'Check eligibility' : 'Free assessment') + '</a>';
   document.body.appendChild(bar);
   /* lift the chat assistant bubble (open shadow root) above the bar on phones */
   var tries = 0, lift = setInterval(function () {
