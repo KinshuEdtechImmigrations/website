@@ -5,7 +5,7 @@
   doc.classList.remove('no-js');
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859-572-3480.';
+  var FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-921-784-6670.';
 
   /* year */
   $$('.kq-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -357,8 +357,8 @@ function kqFind(f) {
   bar.className = 'mbar'; bar.setAttribute('aria-label', 'Quick actions');
   /* ad landing pages: keep visitors on the page's own short form, and use the page's call number if it sets one */
   var lpForm = document.querySelector('form.lp-form') && document.getElementById('assessment');
-  var callNo = (document.body.getAttribute('data-call') || '+918595723480').replace(/[^0-9+]/g, '');
-  var waNo = (document.body.getAttribute('data-wa') || '918595723480').replace(/[^0-9]/g, '');
+  var callNo = (document.body.getAttribute('data-call') || '+919217846670').replace(/[^0-9+]/g, '');
+  var waNo = (document.body.getAttribute('data-wa') || '919217846670').replace(/[^0-9]/g, '');
   bar.innerHTML = '<a class="mb-call" href="tel:' + callNo + '">Call</a><a class="mb-wa" href="https://wa.me/' + waNo + '" target="_blank" rel="noopener">WhatsApp</a><a class="mb-go" href="' + (lpForm ? '#assessment' : 'contact.html#assessment') + '">' + (lpForm ? 'Check eligibility' : 'Free assessment') + '</a>';
   document.body.appendChild(bar);
   /* lift the chat assistant bubble (open shadow root) above the bar on phones */

@@ -28,7 +28,7 @@ $ALERT_TO   = array_values(array_filter(array_map('trim', explode(',', cfg('ALER
 $SITE_URL   = rtrim(cfg('SITE_URL', 'https://kinshuedtech.com'), '/');
 $CRM_APP    = 'https://kinshu-crm.vercel.app';
 $LEADS_DIR  = dirname(__DIR__) . '/kinshu-leads';
-$FAIL       = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859-572-3480.';
+$FAIL       = 'Sorry, something went wrong. Please call or WhatsApp us on +91-921-784-6670.';
 
 $RESUME_MAX   = 4 * 1024 * 1024;
 $RESUME_TYPES = [

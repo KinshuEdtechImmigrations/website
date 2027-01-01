@@ -16,7 +16,7 @@ const RESUME_TYPES = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
 const CRM_KEY = process.env.CRM_PUBLISHABLE_KEY || 'sb_publishable_9-11BAGAUJEsC-snMXFs3w_S74HWti6';
-const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-859-572-3480.';
+const FAIL = 'Sorry, something went wrong. Please call or WhatsApp us on +91-921-784-6670.';
 
 // Emails go out through Resend from the verified domain kinshuedtech.com.
 // RESEND_API_KEY is a sending-only key kept in Vercel's environment settings.
