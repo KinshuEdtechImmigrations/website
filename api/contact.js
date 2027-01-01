@@ -188,6 +188,7 @@ export async function POST(request) {
     qualification: oneLine(field(form, 'qualification', 50)),
     message: field(form, 'message', 2000),
     city: oneLine(field(form, 'city', 60)),
+    position: oneLine(field(form, 'position', 60)),
     page: oneLine(field(form, 'page', 50)),
     utm_source: oneLine(field(form, 'utm_source', 60)),
     utm_campaign: oneLine(field(form, 'utm_campaign', 60)),
@@ -200,6 +201,8 @@ export async function POST(request) {
   }
   // City (from short landing forms) goes into the lead's message so counsellors see it.
   if (data.city) data.message = `City: ${data.city}` + (data.message ? `\n${data.message}` : '');
+  // Job the person wants (Israel and other job landing forms).
+  if (data.position) data.message = `Job position: ${data.position}` + (data.message ? `\n${data.message}` : '');
 
   // Optional resume, only for Work Visa enquiries.
   let resumePath = null, resumeName = null;

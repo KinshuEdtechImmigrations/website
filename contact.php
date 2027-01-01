@@ -231,6 +231,9 @@ if (!preg_match('/^[0-9+\-\s()]{8,20}$/', $d['phone'])) respond(false, 'Please e
 // City (from short landing forms) goes into the lead's message so counsellors see it.
 $city = one_line(field('city', 60));
 if ($city !== '') $d['message'] = 'City: ' . $city . ($d['message'] !== '' ? "\n" . $d['message'] : '');
+// Job the person wants (Israel and other job landing forms).
+$position = one_line(field('position', 60));
+if ($position !== '') $d['message'] = 'Job position: ' . $position . ($d['message'] !== '' ? "\n" . $d['message'] : '');
 
 // Optional resume, only for Work Visa enquiries.
 $resume_path = null;

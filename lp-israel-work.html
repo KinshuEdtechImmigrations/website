@@ -80,8 +80,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
   <div class="rv" style="--d:.15s"><div class="wizard lp-box" id="assessment">
   <h3>Check your eligibility for Israel</h3>
-  <p class="lead" style="font-size:.98rem;margin:4px 0 18px">Just 3 details. A counsellor calls you back, usually within one working day.</p>
-  <form class="lp-form" method="post" action="contact.php" novalidate>
+  <p class="lead" style="font-size:.98rem;margin:4px 0 18px">Takes 1 minute. A counsellor calls you back, usually within one working day.</p>
+  <form class="lp-form" method="post" action="contact.php" enctype="multipart/form-data" novalidate>
     <input type="hidden" name="form_type" value="enquiry">
     <input type="hidden" name="page" value="lp-israel-work">
     <input type="hidden" name="interest" value="Work Visa">
@@ -91,8 +91,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="fields">
       <div class="field full"><label for="lp-israel-work-name">Full name</label><input id="lp-israel-work-name" name="name" required maxlength="100" autocomplete="name"></div>
-      <div class="field full"><label for="lp-israel-work-phone">Phone / WhatsApp</label><input id="lp-israel-work-phone" name="phone" type="tel" required maxlength="20" pattern="[0-9+\-\s()]{8,20}" autocomplete="tel" placeholder="+91" inputmode="tel"></div>
-      <div class="field full"><label for="lp-israel-work-city">Your city</label><input id="lp-israel-work-city" name="city" required maxlength="60" autocomplete="address-level2" placeholder="e.g. Lucknow"></div>
+      <div class="field"><label for="lp-israel-work-phone">Phone / WhatsApp</label><input id="lp-israel-work-phone" name="phone" type="tel" required maxlength="20" pattern="[0-9+\-\s()]{8,20}" autocomplete="tel" placeholder="+91" inputmode="tel"></div>
+      <div class="field"><label for="lp-israel-work-email">Email</label><input id="lp-israel-work-email" name="email" type="email" required maxlength="150" autocomplete="email"></div>
+      <div class="field full"><label for="lp-israel-work-position">Job you want</label><select id="lp-israel-work-position" name="position" required><option value="">Choose one</option><option value="Cook">Cook</option><option value="Kitchen helper">Kitchen helper</option><option value="Electrician">Electrician</option><option value="Plumber">Plumber</option><option value="Welder">Welder</option><option value="Carpenter">Carpenter</option><option value="Mason / construction worker">Mason / construction worker</option><option value="Factory / production worker">Factory / production worker</option><option value="Warehouse / packing">Warehouse / packing</option><option value="Farm / greenhouse worker">Farm / greenhouse worker</option><option value="Hotel housekeeping">Hotel housekeeping</option><option value="Driver">Driver</option><option value="Other">Other</option></select></div>
+      <div class="field full"><label for="lp-israel-work-cv">Resume / CV (optional)</label><input id="lp-israel-work-cv" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><small class="wz-hint">PDF or Word file, up to 4 MB</small></div>
     </div>
     <p class="wz-msg" role="alert"></p>
     <button type="submit" class="btn btn-red lp-submit">Check my eligibility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -115,10 +117,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div></section>
 <section class="section mist"><div class="wrap" style="max-width:860px">
   <div class="head center rv"><span class="kicker">FAQ</span><h2>Questions people ask us about Israel</h2></div>
-  <div class="faq"><details class="rv"><summary>Is the eligibility check free?</summary><p>Yes. Share your name, phone and city, and a counsellor will call you to understand your profile, at no cost.</p></details><details class="rv"><summary>Do you guarantee a job or a visa in Israel?</summary><p>No. Jobs depend on employers and visas on the authorities. We assist with your documents, the work permit, the embassy appointment and the visa stage. Be careful of anyone who promises a guaranteed job or visa.</p></details><details class="rv"><summary>Which roles are available?</summary><p>Common areas are manufacturing, agriculture, hospitality, warehouses and hotel kitchens. What is open for you depends on your experience and on employer requirements.</p></details><details class="rv"><summary>What documents will I need?</summary><p>Usually a valid passport, experience proof and identity documents. Your counsellor will give you the full checklist for your case.</p></details></div>
+  <div class="faq"><details class="rv"><summary>Is the eligibility check free?</summary><p>Yes. Share your details and the job you want, and a counsellor will call you to understand your profile, at no cost.</p></details><details class="rv"><summary>Do you guarantee a job or a visa in Israel?</summary><p>No. Jobs depend on employers and visas on the authorities. We assist with your documents, the work permit, the embassy appointment and the visa stage. Be careful of anyone who promises a guaranteed job or visa.</p></details><details class="rv"><summary>Which roles are available?</summary><p>Common areas are manufacturing, agriculture, hospitality, warehouses and hotel kitchens. What is open for you depends on your experience and on employer requirements.</p></details><details class="rv"><summary>What documents will I need?</summary><p>Usually a valid passport, experience proof and identity documents. Your counsellor will give you the full checklist for your case.</p></details></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="cta rv">
-  <div><h2>Check your eligibility for Israel today</h2><p>Share 3 details. We will tell you honestly what is possible for your profile.</p></div>
+  <div><h2>Check your eligibility for Israel today</h2><p>Share your details once. We will tell you honestly what is possible for your profile.</p></div>
   <div class="actions"><a class="btn btn-white" href="#assessment">Fill the form <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+919217846670">Call us</a></div>
 </div></div></section>
 
